@@ -72,6 +72,7 @@ pub(crate) enum ConfigKey {
     #[strum(to_string = "schedVer")]
     SchedulerVersion,
     CustomColorPickerPalette,
+    CardsPerRound,
 }
 
 #[derive(PartialEq, Eq, Serialize_repr, Deserialize_repr, Clone, Copy, Debug)]
@@ -270,6 +271,17 @@ impl Collection {
 
     pub(crate) fn set_answer_time_limit_secs(&mut self, secs: u32) -> Result<()> {
         self.set_config(ConfigKey::AnswerTimeLimitSecs, &secs)
+            .map(|_| ())
+    }
+
+    /// 0 if studying is not split into rounds.
+    pub(crate) fn get_cards_per_round(&self) -> u32 {
+        self.get_config_optional(ConfigKey::CardsPerRound)
+            .unwrap_or_default()
+    }
+
+    pub(crate) fn set_cards_per_round(&mut self, cards: u32) -> Result<()> {
+        self.set_config(ConfigKey::CardsPerRound, &cards)
             .map(|_| ())
     }
 

@@ -48,6 +48,7 @@ from aqt.operations.tag import add_tags_to_notes, remove_tags_from_notes
 from aqt.profiles import VideoDriver
 from aqt.qt import *
 from aqt.sound import av_player, play_clicked_audio, record_audio
+from aqt.studyround import StudyRound
 from aqt.theme import theme_manager
 from aqt.toolbar import BottomBar
 from aqt.utils import (
@@ -167,6 +168,7 @@ class Reviewer:
         self._states_mutated = True
         self._state_mutation_js = None
         self._reps: int | None = None
+        self._round: StudyRound | None = None
         self._show_question_timer: QTimer | None = None
         self._show_answer_timer: QTimer | None = None
         self.auto_advance_enabled = False
@@ -182,6 +184,7 @@ class Reviewer:
         self.bottom.web.set_bridge_command(self._linkHandler, ReviewerBottomBar(self))
         self._state_mutation_js = self.mw.col.get_config("cardStateCustomizer")
         self._reps = None
+        self._round = StudyRound(self.mw.col)
         self._refresh_needed = RefreshNeeded.QUEUES
         self.refresh_if_needed()
 
@@ -566,7 +569,11 @@ class Reviewer:
     def _after_answering(self, ease: Literal[1, 2, 3, 4]) -> None:
         gui_hooks.reviewer_did_answer_card(self, self.card, ease)
         self._answeredIds.append(self.card.id)
-        if not self.check_timebox():
+        if self._round.is_finished():
+            stop = self._check_round()
+        else:
+            stop = self.check_timebox()
+        if not stop:
             self.nextCard()
 
     # Handlers
@@ -586,6 +593,7 @@ class Reviewer:
             # ("Ctrl+Shift+ㅇ", self.on_set_due),
             ("ㅍ", self.onReplayRecorded),
             ("Shift+ㅍ", self.onRecordVoice),
+            ("Shift+ㅁ", self.toggle_auto_advance),
             ("ㅐ", self.onOptions),
             ("ㅑ", self.on_card_info),
             ("Ctrl+Alt+ㅑ", self.on_previous_card_info),
@@ -879,6 +887,8 @@ timerStopped = false;
 
         counts: list[int | str]
         idx, counts_ = self._v3.counts()
+        if self._round.size():
+            return self._round.progress(remaining=sum(counts_))
         counts = cast(list[Union[int, str]], counts_)
         counts[idx] = f"<u>{counts[idx]}</u>"
 
@@ -966,6 +976,29 @@ timerStopped = false;
         if suspended:
             s += f" {tr.studying_it_has_been_suspended()}"
         tooltip(s)
+
+    # Rounds
+    ##########################################################################
+
+    def _check_round(self) -> bool:
+        "Offers a break after a finished round. True if the user wants to stop."
+        assert isinstance(self.mw.col.sched, V3Scheduler)
+        if not self.mw.col.sched.get_queued_cards().cards:
+            # the user is about to be told that there is nothing left
+            return False
+        finish = tr.studying_finish()
+        diag = askUserDialog(
+            tr.studying_round_finished(count=self._round.answered()),
+            [finish, tr.studying_another_round()],
+        )
+        diag.setIcon(QMessageBox.Icon.Information)
+        diag.setDefault(0)
+        if diag.run() == finish:
+            self.mw.moveToState("deckBrowser")
+            return True
+        self._round = StudyRound(self.mw.col)
+        self.mw.col.startTimebox()
+        return False
 
     # Timebox
     ##########################################################################

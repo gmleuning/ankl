@@ -370,6 +370,29 @@
               </property>
              </widget>
             </item>
+            <item row="3" column="0">
+             <widget class="QLabel" name="cards_per_round_label">
+              <property name="text">
+               <string>preferences_cards_per_round</string>
+              </property>
+              <property name="buddy">
+               <cstring>cards_per_round</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="1">
+             <widget class="QSpinBox" name="cards_per_round">
+              <property name="toolTip">
+               <string>preferences_cards_per_round_tooltip</string>
+              </property>
+              <property name="specialValueText">
+               <string>preferences_no_rounds</string>
+              </property>
+              <property name="maximum">
+               <number>9999</number>
+              </property>
+             </widget>
+            </item>
            </layout>
           </item>
          </layout>

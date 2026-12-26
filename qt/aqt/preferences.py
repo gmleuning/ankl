@@ -145,6 +145,7 @@ class Preferences(QDialog):
 
         reviewing = self.prefs.reviewing
         form.timeLimit.setValue(int(reviewing.time_limit_secs / 60.0))
+        form.cards_per_round.setValue(reviewing.cards_per_round)
         form.showEstimates.setChecked(reviewing.show_intervals_on_buttons)
         form.showProgress.setChecked(reviewing.show_remaining_due_counts)
         form.showPlayButtons.setChecked(not reviewing.hide_audio_play_buttons)
@@ -182,6 +183,7 @@ class Preferences(QDialog):
         reviewing.show_remaining_due_counts = form.showProgress.isChecked()
         reviewing.show_intervals_on_buttons = form.showEstimates.isChecked()
         reviewing.time_limit_secs = form.timeLimit.value() * 60
+        reviewing.cards_per_round = form.cards_per_round.value()
         reviewing.hide_audio_play_buttons = not self.form.showPlayButtons.isChecked()
         reviewing.interrupt_audio_when_answering = self.form.interrupt_audio.isChecked()
 

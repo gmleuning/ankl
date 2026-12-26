@@ -17,6 +17,7 @@ def make_prefs() -> PreferencesProto:
     prefs.reviewing.show_remaining_due_counts = True
     prefs.reviewing.show_intervals_on_buttons = True
     prefs.reviewing.time_limit_secs = 0
+    prefs.reviewing.cards_per_round = 10
     prefs.reviewing.hide_audio_play_buttons = False
     prefs.reviewing.interrupt_audio_when_answering = False
     prefs.editing.adding_defaults_to_current_deck = True
@@ -42,6 +43,7 @@ def make_form(prefs: PreferencesProto) -> MagicMock:
         prefs.reviewing.show_intervals_on_buttons
     )
     form.timeLimit.value.return_value = int(prefs.reviewing.time_limit_secs / 60)
+    form.cards_per_round.value.return_value = prefs.reviewing.cards_per_round
     form.showPlayButtons.isChecked.return_value = (
         not prefs.reviewing.hide_audio_play_buttons
     )

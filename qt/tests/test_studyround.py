@@ -1,0 +1,128 @@
+# Copyright: Anki Software, LLC and contributors
+# License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
+
+from collections.abc import Iterator
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+import anki.lang
+from anki.collection import Collection
+from anki.scheduler.v3 import CardAnswer
+from aqt.reviewer import Reviewer
+from aqt.studyround import StudyRound
+from aqt.utils import tr
+
+
+@pytest.fixture
+def col(tmp_path: Path) -> Iterator[Collection]:
+    "Has three new cards."
+    col = Collection(str(tmp_path / "test.anki2"))
+    col.set_config("cardsPerRound", 2)
+    for word in "one", "two", "three":
+        note = col.new_note(col.models.by_name("Basic"))
+        note["Front"] = word
+        col.add_note(note, col.decks.id("Default"))
+    yield col
+    col.close()
+
+
+def answer_next_card(col: Collection) -> None:
+    queued = col.sched.get_queued_cards().cards[0]
+    card = col.get_card(queued.card.id)
+    card.start_timer()
+    col.sched.answer_card(
+        col.sched.build_answer(card=card, states=queued.states, rating=CardAnswer.EASY)
+    )
+
+
+def test_round_finishes_after_configured_number_of_answers(col: Collection) -> None:
+    study_round = StudyRound(col)
+
+    answer_next_card(col)
+    assert not study_round.is_finished()
+    answer_next_card(col)
+    assert study_round.is_finished()
+
+
+def test_round_continues_when_last_answer_is_undone(col: Collection) -> None:
+    study_round = StudyRound(col)
+    answer_next_card(col)
+    answer_next_card(col)
+
+    col.undo()
+
+    assert study_round.answered() == 1
+    assert not study_round.is_finished()
+
+
+def test_round_never_finishes_when_turned_off(col: Collection) -> None:
+    col.set_config("cardsPerRound", 0)
+    study_round = StudyRound(col)
+    answer_next_card(col)
+    assert not study_round.is_finished()
+
+
+def test_progress_total_is_limited_to_remaining_cards(col: Collection) -> None:
+    study_round = StudyRound(col)
+    assert study_round.progress(remaining=3) == "1 / 2"
+    assert study_round.progress(remaining=1) == "1 / 1"
+
+
+@pytest.fixture
+def reviewer(col: Collection) -> Reviewer:
+    "Shows the first card of a round."
+    anki.lang.set_lang("en")
+    reviewer = Reviewer(MagicMock(col=col))
+    reviewer._round = StudyRound(col)
+    reviewer.nextCard = MagicMock()  # type: ignore[method-assign]
+    return reviewer
+
+
+def answer_in_reviewer(reviewer: Reviewer) -> None:
+    reviewer.card = MagicMock()
+    answer_next_card(reviewer.mw.col)
+    reviewer._after_answering(4)
+
+
+@patch("aqt.reviewer.askUserDialog")
+def test_reviewer_closes_when_user_stops_after_round(
+    dialog: MagicMock, reviewer: Reviewer
+) -> None:
+    dialog.return_value.run.return_value = tr.studying_finish()
+
+    answer_in_reviewer(reviewer)
+    dialog.assert_not_called()
+    answer_in_reviewer(reviewer)
+
+    dialog.assert_called_once()
+    reviewer.mw.moveToState.assert_called_once_with("deckBrowser")
+    assert reviewer.nextCard.call_count == 1
+
+
+@patch("aqt.reviewer.askUserDialog")
+def test_reviewer_starts_another_round_when_requested(
+    dialog: MagicMock, reviewer: Reviewer
+) -> None:
+    dialog.return_value.run.return_value = tr.studying_another_round()
+
+    answer_in_reviewer(reviewer)
+    answer_in_reviewer(reviewer)
+
+    reviewer.mw.moveToState.assert_not_called()
+    assert reviewer.nextCard.call_count == 2
+    assert reviewer._round.answered() == 0
+
+
+@patch("aqt.reviewer.askUserDialog")
+def test_reviewer_does_not_offer_another_round_when_no_cards_are_left(
+    dialog: MagicMock, reviewer: Reviewer
+) -> None:
+    reviewer.mw.col.set_config("cardsPerRound", 3)
+
+    for _ in range(3):
+        answer_in_reviewer(reviewer)
+
+    dialog.assert_not_called()
+    assert reviewer.nextCard.call_count == 3

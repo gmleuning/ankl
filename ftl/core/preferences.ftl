@@ -29,6 +29,10 @@ preferences-tab-synchronisation = Synchronization
 preferences-synchronize-audio-and-images-too = Synchronize audio and images too
 preferences-login-successful-sync-now = Log-in successful. Save preferences and sync now?
 preferences-timebox-time-limit = Timebox time limit
+preferences-cards-per-round = Cards per round
+preferences-cards-per-round-tooltip = After this number of cards, Anki asks if you want to stop or do another round.
+# Shown in place of the number of cards per round if it is 0.
+preferences-no-rounds = No rounds
 preferences-user-interface-size = User interface size
 preferences-when-adding-default-to-current-deck = When adding, default to current deck
 preferences-you-can-restore-backups-via-fileswitch = You can restore backups via File > Switch Profile.

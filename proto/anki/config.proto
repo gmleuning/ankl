@@ -126,6 +126,8 @@ message Preferences {
     uint32 time_limit_secs = 5;
     bool load_balancer_enabled = 6;
     bool fsrs_short_term_with_steps_enabled = 7;
+    // 0 if studying is not split into rounds
+    uint32 cards_per_round = 8;
   }
   message Editing {
     bool adding_defaults_to_current_deck = 1;
