@@ -33,6 +33,7 @@ from anki.collection import (
     ExperimentFlag,
     GithubRelease,
     OpChanges,
+    OpChangesWithId,
     UndoStatus,
 )
 from anki.decks import DeckDict, DeckId
@@ -58,6 +59,7 @@ from aqt.mediasync import MediaSyncer
 from aqt.operations import QueryOp
 from aqt.operations.collection import redo, undo
 from aqt.operations.deck import set_current_deck
+from aqt.operations.korean import set_up_korean_study
 from aqt.profiles import ProfileManager as ProfileManagerType
 from aqt.qt import *
 from aqt.qt import sip
@@ -69,6 +71,7 @@ from aqt.undo import UndoActionsInfo
 from aqt.utils import (
     HelpPage,
     KeyboardModifiersPressed,
+    ask_user,
     askUser,
     checkInvalidFilename,
     current_window,
@@ -81,6 +84,7 @@ from aqt.utils import (
     restoreState,
     saveGeom,
     saveState,
+    show_info,
     showInfo,
     showWarning,
     tooltip,
@@ -1185,9 +1189,21 @@ title="{}" {}>{}</button>""".format(
             ("t", self.onStats),
             ("Shift+t", self.onStats),
             ("y", self.on_sync_button_clicked),
+            *self._korean_shortcuts(),
         ]
         self.applyShortcuts(globalShortcuts)
         self.stateShortcuts: list[QShortcut] = []
+
+    def _korean_shortcuts(self) -> Sequence[tuple[str, Callable]]:
+        "The keys d, s, a, b, t and y when a Korean input method is active."
+        return [
+            ("ㅇ", lambda: self.moveToState("deckBrowser")),
+            ("ㄴ", self.onStudyKey),
+            ("ㅁ", self.onAddCard),
+            ("ㅠ", self.onBrowse),
+            ("ㅅ", self.onStats),
+            ("ㅛ", self.on_sync_button_clicked),
+        ]
 
     def _close_active_window(self) -> None:
         window = (
@@ -1453,6 +1469,7 @@ title="{}" {}>{}</button>""".format(
         qconnect(m.actionCheckMediaDatabase.triggered, self.on_check_media_db)
         qconnect(m.actionStudyDeck.triggered, self.onStudyDeck)
         qconnect(m.actionCreateFiltered.triggered, self.onCram)
+        qconnect(m.action_set_up_korean_study.triggered, self.on_set_up_korean_study)
         qconnect(m.actionEmptyCards.triggered, self.onEmptyCards)
         qconnect(m.actionNoteTypes.triggered, self.onNoteTypes)
         qconnect(m.action_check_for_updates.triggered, self.on_check_for_updates)
@@ -1741,6 +1758,26 @@ title="{}" {}>{}</button>""".format(
         from aqt.emptycards import show_empty_cards
 
         show_empty_cards(self)
+
+    def on_set_up_korean_study(self) -> None:
+        def on_success(_: OpChangesWithId) -> None:
+            # the next step is to add a first word
+            if self.col.get_config("fsrs"):
+                self.onAddCard()
+            else:
+                show_info(
+                    tr.korean_turn_on_fsrs(), callback=self.onAddCard, parent=self
+                )
+
+        def on_answer(accepted: bool) -> None:
+            if accepted:
+                set_up_korean_study(parent=self).success(on_success).run_in_background()
+
+        ask_user(
+            tr.korean_set_up_confirmation(deck=tr.korean_deck_name()),
+            on_answer,
+            parent=self,
+        )
 
     # System specific code
     ##########################################################################

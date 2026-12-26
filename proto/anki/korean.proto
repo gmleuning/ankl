@@ -1,0 +1,33 @@
+// Copyright: Anki Software, LLC and contributors
+// License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
+
+syntax = "proto3";
+
+package anki.korean;
+
+import "anki/collection.proto";
+import "anki/generic.proto";
+import "anki/notes.proto";
+
+option java_multiple_files = true;
+
+service KoreanService {
+  // Adds what is missing of a deck, deck options and a notetype for learning
+  // Korean, and selects the deck. Existing items are not modified. Returns the
+  // deck's id.
+  rpc SetUpKoreanStudy(generic.Empty) returns (collection.OpChangesWithId);
+  // Fills in the pronunciation of the provided notes where it is missing.
+  // Returns the number of modified notes.
+  rpc FillKoreanPronunciations(notes.NoteIds) returns (collection.OpChangesWithCount);
+}
+
+// Implicitly includes any of the above methods that are not listed in the
+// backend service.
+service BackendKoreanService {}
+
+// Used to identify fields of the Korean notetype after they've been renamed or
+// moved.
+enum KoreanField {
+  KOREAN_FIELD_WORD = 0;
+  KOREAN_FIELD_PRONUNCIATION = 1;
+}

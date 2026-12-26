@@ -85,6 +85,7 @@
     </property>
     <addaction name="actionStudyDeck"/>
     <addaction name="actionCreateFiltered"/>
+    <addaction name="action_set_up_korean_study"/>
     <addaction name="separator"/>
     <addaction name="actionFullDatabaseCheck"/>
     <addaction name="actionCheckMediaDatabase"/>
@@ -202,6 +203,11 @@
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Shift+I</string>
+   </property>
+  </action>
+  <action name="action_set_up_korean_study">
+   <property name="text">
+    <string>korean_set_up_study</string>
    </property>
   </action>
   <action name="actionStudyDeck">

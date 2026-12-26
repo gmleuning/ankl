@@ -1,0 +1,183 @@
+---
+title: "Studying Korean"
+description: "A small daily routine for Korean vocabulary, made for people who find it hard to keep going"
+---
+
+## Start here
+
+1. Choose **Tools → Set Up Korean Study**.
+2. Type a Korean word and its meaning, and click **Add**. Leave the rest empty.
+3. Click the Korean deck, then **Study Now**. Stop when the first round of 10 cards is done.
+
+That is a full day. More rounds are welcome, but never owed.
+
+**Missed some days?** Do one round, like on any other day. Don't halve your
+reviews, and don't catch up. At most 40 reviews are shown a day, and the rest wait.
+
+## What the setup changes
+
+|                             |                                                   |
+| --------------------------- | ------------------------------------------------- |
+| New cards a day             | 3                                                 |
+| Reviews a day               | 40 at most, about 28 on average after some months |
+| Desired retention           | 85%                                               |
+| Cards of one word           | shown on different days                           |
+| Forgotten 8 times           | the card is suspended, so that you can improve it |
+| Rounds                      | 10 cards, in all decks                            |
+| [FSRS](./deck-options#fsrs) | turned on if you haven't reviewed any cards yet   |
+
+You can undo the setup. Doing it again adds back what you have deleted or turned
+off, and doesn't touch what you have customized. The number of cards per round is in the
+[preferences](./preferences).
+
+If FSRS is off, the desired retention has no effect. Anki tells you so after the
+setup.
+
+## Adding words
+
+- **Korean**: the dictionary form, such as 먹다. The audio reads this field, so
+  put explanations elsewhere.
+- **Meaning**: one meaning is enough.
+- **Example**: a short sentence. It is shown with the answer.
+- **Audio**: a recording, if you have one. Otherwise your computer reads the word.
+- **Note**: whatever makes the word stick, such as a picture, a joke, or a word
+  you have mixed it up with. Wait until you really mix them up: learning two
+  similar words together can [make both harder](./leeches#waiting).
+- **Add Listening**, **Add Recall**: type `y` to also practise understanding the
+  spoken word, or saying it yourself. Each one is another card to review, so use
+  them for words you need.
+
+Take a few seconds to think about a word when you add it. Reviews
+[don't replace that](#does-this-work-with-adhd).
+
+### Particles
+
+Use a [cloze deletion](./editing#cloze-deletion), and add a hint:
+
+```text
+학교{{c1::에::to}} 가요.
+```
+
+Without the hint, 를, 로 (toward) and 까지 (as far as) are right too, and you would
+count a right answer as wrong.
+
+### Politeness
+
+Two different things are often called "polite". The ending depends on who you
+**talk to** (가 – 가요 – 갑니다). -시- and words such as 드리다 depend on who you
+**talk about**: 할머니가 가셔 is respectful to grandmother, but casual to the
+listener. Say in the **Note** field which one it is.
+
+## Pronunciation
+
+Hangul is regular, but isn't read letter by letter. When you add a word, the
+**Pronunciation** field is filled in if the word sounds different from its
+spelling:
+
+| Word   | Pronunciation | What happens                               |
+| ------ | ------------- | ------------------------------------------ |
+| 학교   | 학꾜          | ㄱ is tense after a stop                   |
+| 입학   | 이팍          | ㅂ and ㅎ merge                            |
+| 독립   | 동닙          | both consonants become nasal               |
+| 같이   | 가치          | ㅌ becomes ㅊ before 이                    |
+| 꽃잎   | 꼰닙          | a ㄴ is inserted between the two words     |
+| 물고기 | 물꼬기        | ㄱ is tense, but not in 불고기             |
+| 잠자리 | 잠짜리?       | "sleeping place", but [잠자리] "dragonfly" |
+
+The first four follow rules. The others have to be learned word by word.
+
+A **question mark** means that the word may be an exception. Look it up in the
+[Standard Korean Language Dictionary](https://stdict.korean.go.kr), and correct
+the field.
+
+To fill in the pronunciation of existing notes, select them in the browse
+screen and choose **Notes → Fill Korean Pronunciation**. This only works with the
+Korean Vocabulary notetype, and never replaces what you have written. If you
+change the word of an existing note, clear the pronunciation and fill it in again.
+
+### How reliable is the pronunciation?
+
+It was compared with the pronunciations of 24,946 words in Wiktionary, collected
+by [WikiPron](https://github.com/CUNY-CL/wikipron). In the half of the words that
+was not looked at while writing the rules:
+
+- 3% were marked with a question mark.
+- Of the others, 98% were the same as in Wiktionary.
+
+So about 1 in 50 words without a question mark differs. For the words of the
+learner's dictionary of the National Institute of Korean Language, it was about 1
+in 70, but this is optimistic, as many exceptions were collected from these words.
+Many differences are loanwords, such as 버스, which most people pronounce [뻐쓰].
+
+Phrases are read word by word, so changes between words are not shown.
+
+### Do I need recordings of native speakers?
+
+They are better, but don't let them keep you from adding a word. What you can't
+get from any spelling is the pitch: younger speakers in Seoul tell 달 from 탈
+mostly by the pitch of the vowel, not by the puff of air
+([Byun 2016](https://doi.org/10.13064/ksss.2016.8.1.025)). Listen for that.
+
+If you hear nothing, install a Korean voice in the settings of Windows or macOS.
+On Linux, you need [an add-on](./templates/fields#text-to-speech-for-individual-fields).
+
+## Why these settings?
+
+Much advice about Anki sounds right, but doesn't add up.
+
+**"5 new cards a day, and at most 30 reviews."** With the default settings of
+FSRS and 90% retention, 5 new cards lead to about 60 reviews a day. With a limit
+of 30, only 1,030 of 1,825 new cards appeared within a year in a simulation. The
+limit has to be above the usual number of reviews:
+
+| New cards a day | Retention | Reviews a day |
+| --------------- | --------- | ------------- |
+| 3               | 85%       | 28            |
+| 3               | 90%       | 36            |
+| 5               | 85%       | 46            |
+| 5               | 90%       | 60            |
+| 20              | 90%       | 236           |
+
+These are averages of the last 90 days of a simulated year. Yours will differ.
+
+**"After a missed day, do only half."** This makes the backlog grow. With the
+settings above, a simulated break of 14 days was made up for within 12 to 18 days,
+with never more than 40 reviews a day.
+
+**"Let a timer mark slow answers as wrong."** The scheduler then believes that you
+have forgotten the word, and shows it more often. If you want a timer, press
+Shift+A to turn on [auto advance](./deck-options#auto-advance). It reminds you
+after 20 seconds, and answers nothing for you.
+
+**"Never learn single words, only sentences."** In
+[one study](https://doi.org/10.1177/1362168806072463), words with one example
+sentence were learned no better than words with only a translation. In
+[another](https://doi.org/10.1177/003368829702800106), lists and sentences worked
+equally well, and longer texts worse. Sentences show how a word is used, which is
+why there is one on the answer side. They are not needed on the question side.
+
+**"Always practise recall."** It depends on what you need. In
+[Webb 2009](https://doi.org/10.1177/0033688209343854), recalling the foreign word
+taught more in total, but recognizing it was the better practice for
+understanding its meaning. That's why recall is optional.
+
+### Does this work with ADHD?
+
+Probably, but there are few studies, and they are small and disagree.
+
+- Testing yourself on words helped students with ADHD as much as others in
+  [Knouse 2015](https://doi.org/10.1177/2167702614565175) (25 students with ADHD)
+  and [Minear 2023](https://doi.org/10.3389/fpsyg.2023.1186566) (36). The latter
+  used foreign vocabulary, like you do.
+- It was no better than rereading _texts_ in
+  [Dudukovic 2014](https://doi.org/10.1080/09658211.2014.977921) and
+  [Stern 2023](https://doi.org/10.3389/fpsyg.2023.1301726).
+- In Minear 2023, unmedicated students learned the words less well in the first
+  place, and testing didn't make up for that. This is what the **Note** field is
+  for.
+- People with ADHD more often choose a small reward now over a larger one later
+  ([Marx 2018](https://doi.org/10.1177/1087054718772138), a meta-analysis). A round
+  has an end that you can see. That this helps you to come back is a reasonable
+  guess, not a finding.
+
+No study has tested these settings. If they don't suit you, change them.

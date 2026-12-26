@@ -94,6 +94,13 @@ impl SqliteStorage {
             .transpose()
     }
 
+    pub(crate) fn revlog_is_empty(&self) -> Result<bool> {
+        self.db
+            .prepare_cached("select not exists (select 1 from revlog)")?
+            .query_row([], |row| row.get(0))
+            .map_err(Into::into)
+    }
+
     /// Determine the the last review time based on the revlog.
     pub(crate) fn time_of_last_review(&self, card_id: CardId) -> Result<Option<TimestampSecs>> {
         self.db

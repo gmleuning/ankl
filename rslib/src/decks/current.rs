@@ -29,7 +29,7 @@ impl Collection {
             .unwrap_or(DeckId(1))
     }
 
-    fn set_current_deck_inner(&mut self, deck: DeckId) -> Result<()> {
+    pub(crate) fn set_current_deck_inner(&mut self, deck: DeckId) -> Result<()> {
         if self.set_current_deck_id(deck)? {
             self.state.card_queues = None;
         }

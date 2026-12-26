@@ -433,6 +433,19 @@ class Collection(DeprecatedNamesMixin):
     ) -> None:
         self._backend.export_dataset(min_entries=min_entries, target_path=target_path)
 
+    # Korean
+    ##########################################################################
+
+    def set_up_korean_study(self) -> OpChangesWithId:
+        "Returns the id of the Korean deck. Items that already exist are kept."
+        return self._backend.set_up_korean_study()
+
+    def fill_korean_pronunciations(
+        self, note_ids: Sequence[NoteId]
+    ) -> OpChangesWithCount:
+        "Skips notes that have a pronunciation, or are not Korean."
+        return self._backend.fill_korean_pronunciations(note_ids)
+
     # Image Occlusion
     ##########################################################################
 

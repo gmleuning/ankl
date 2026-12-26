@@ -21,6 +21,7 @@ use crate::import_export::text::ForeignTemplate;
 use crate::import_export::text::MatchScope;
 use crate::import_export::ImportProgress;
 use crate::import_export::NoteLog;
+use crate::korean::notetype::fill_missing_pronunciation;
 use crate::notes::field_checksum;
 use crate::notes::normalize_field;
 use crate::notetype::CardGenContext;
@@ -374,6 +375,7 @@ impl<'a> Context<'a> {
         let mut cards = ctx
             .note
             .into_native(&mut note, ctx.deck_id, &self.timing, ctx.global_tags);
+        fill_missing_pronunciation(&ctx.notetype, &mut note);
         self.prepare_note(&mut note, &ctx.notetype)?;
         self.col.add_note_only_undoable(&mut note)?;
         self.add_cards(&mut cards, &note, ctx.deck_id, ctx.notetype)?;
