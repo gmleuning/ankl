@@ -25,7 +25,7 @@ import aqt
 import aqt.mpv
 import aqt.qt
 from anki.cards import Card
-from anki.sound import AV_REF_RE, AVTag, SoundOrVideoTag
+from anki.sound import AV_REF_RE, AVTag, SoundOrVideoTag, TTSTag
 from anki.utils import is_lin, is_mac, is_win, namedtmp
 from aqt import gui_hooks
 from aqt._macos_helper import macos_helper
@@ -149,6 +149,7 @@ class AVPlayer:
     def __init__(self) -> None:
         self._enqueued: list[AVTag] = []
         self.current_player: Player | None = None
+        self._reported_missing_voices: set[str] = set()
 
     def play_tags(self, tags: list[AVTag]) -> None:
         """Clear the existing queue, then start playing provided tags."""
@@ -248,7 +249,18 @@ class AVPlayer:
             gui_hooks.av_player_will_play(tag)
             self.current_player.play(tag, self._on_play_finished)
         else:
+            self._report_missing_player(tag)
+
+    def _report_missing_player(self, tag: AVTag) -> None:
+        if not isinstance(tag, TTSTag):
             tooltip(f"no players found for {tag}")
+        elif tag.lang not in self._reported_missing_voices:
+            # repeating this on every card would be distracting
+            self._reported_missing_voices.add(tag.lang)
+            tooltip(tr.errors_no_tts_voice(language=tag.lang), period=8000)
+
+    def report_missing_voices_again(self) -> None:
+        self._reported_missing_voices.clear()
 
     def _best_player_for_tag(self, tag: AVTag) -> Player | None:
         ranked = []
@@ -935,6 +947,8 @@ def play_clicked_audio(pycmd: str, card: Card) -> None:
         tags = card.question_av_tags()
     else:
         tags = card.answer_av_tags()
+    # the user expects to hear something
+    av_player.report_missing_voices_again()
     av_player.play_tags([tags[idx]])
 
 

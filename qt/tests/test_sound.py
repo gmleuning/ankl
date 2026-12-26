@@ -6,14 +6,20 @@ import subprocess
 import wave
 from pathlib import Path
 from threading import Event
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
 import aqt
-from anki.sound import SoundOrVideoTag
+from anki.sound import SoundOrVideoTag, TTSTag
 from anki.utils import is_lin, is_mac, is_win
-from aqt.sound import MpvManager, _packagedCmd, is_audio_file
+from aqt.sound import (
+    AVPlayer,
+    MpvManager,
+    _packagedCmd,
+    is_audio_file,
+    play_clicked_audio,
+)
 from aqt.taskman import TaskManager
 
 
@@ -164,3 +170,30 @@ def test_mpvmanager_play_restarts_mpv_when_process_has_died(
         assert manager.is_running()
     finally:
         manager.close()
+
+
+def tts_tag(lang: str) -> TTSTag:
+    return TTSTag(field_text="text", lang=lang, voices=[], speed=1, other_args=[])
+
+
+@patch("aqt.sound.tooltip")
+def test_missing_voice_is_reported_once_per_language(tooltip: MagicMock) -> None:
+    player = AVPlayer()
+    player.play_tags([tts_tag("ko_KR")])
+    player.play_tags([tts_tag("ko_KR")])
+    assert tooltip.call_count == 1
+
+    player.play_tags([tts_tag("ja_JP")])
+    assert tooltip.call_count == 2
+
+
+@patch("aqt.sound.tooltip")
+def test_missing_voice_is_reported_whenever_play_button_is_clicked(
+    tooltip: MagicMock,
+) -> None:
+    card = MagicMock()
+    card.question_av_tags.return_value = [tts_tag("ko_KR")]
+    with patch("aqt.sound.av_player", AVPlayer()):
+        play_clicked_audio("play:q:0", card)
+        play_clicked_audio("play:q:0", card)
+    assert tooltip.call_count == 2
