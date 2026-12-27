@@ -10,6 +10,7 @@ import pytest
 import anki.lang
 from anki.collection import Collection
 from anki.scheduler.v3 import CardAnswer
+from aqt.main import AnkiQt
 from aqt.reviewer import Reviewer
 from aqt.studyround import StudyRound
 from aqt.utils import tr
@@ -151,3 +152,20 @@ def test_reviewer_does_not_offer_another_round_when_no_cards_are_left(
 
     dialog.assert_not_called()
     assert reviewer.nextCard.call_count == 3
+
+
+@pytest.mark.parametrize("answers, expected_state", [(1, "review"), (2, None)])
+def test_studying_starts_on_open_until_a_round_is_finished(
+    col: Collection, answers: int, expected_state: str | None
+) -> None:
+    mw = MagicMock(spec=AnkiQt, col=col, state="deckBrowser")
+    mw.pm = MagicMock()
+    mw.pm.start_studying_on_open.return_value = True
+    mw.start_studying.side_effect = lambda: AnkiQt.start_studying(mw)
+    for _ in range(answers):
+        answer_next_card(col)
+
+    AnkiQt._maybe_start_studying_on_open(mw)
+
+    states = [call.args[0] for call in mw.moveToState.call_args_list]
+    assert states == ([expected_state] if expected_state else [])

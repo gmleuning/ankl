@@ -295,7 +295,7 @@
     <addaction name="separator"/>
     <addaction name="actionFindDuplicates"/>
     <addaction name="actionFindReplace"/>
-    <addaction name="action_fill_korean_pronunciation"/>
+    <addaction name="action_fill_korean_forms"/>
     <addaction name="separator"/>
     <addaction name="actionManage_Note_Types"/>
     <addaction name="separator"/>
@@ -410,9 +410,9 @@
     <string>qt_accel_select_notes</string>
    </property>
   </action>
-  <action name="action_fill_korean_pronunciation">
+  <action name="action_fill_korean_forms">
    <property name="text">
-    <string>korean_fill_pronunciation</string>
+    <string>korean_fill_forms</string>
    </property>
   </action>
   <action name="actionFindReplace">

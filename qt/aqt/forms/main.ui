@@ -83,9 +83,18 @@
     <property name="title">
      <string>qt_accel_tools</string>
     </property>
+    <widget class="QMenu" name="menu_korean">
+     <property name="title">
+      <string>korean_korean</string>
+     </property>
+     <addaction name="action_add_korean_words"/>
+     <addaction name="action_difficult_korean_words"/>
+     <addaction name="separator"/>
+     <addaction name="action_set_up_korean_study"/>
+    </widget>
     <addaction name="actionStudyDeck"/>
     <addaction name="actionCreateFiltered"/>
-    <addaction name="action_set_up_korean_study"/>
+    <addaction name="menu_korean"/>
     <addaction name="separator"/>
     <addaction name="actionFullDatabaseCheck"/>
     <addaction name="actionCheckMediaDatabase"/>
@@ -203,6 +212,19 @@
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Shift+I</string>
+   </property>
+  </action>
+  <action name="action_add_korean_words">
+   <property name="text">
+    <string>korean_add_words</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+K</string>
+   </property>
+  </action>
+  <action name="action_difficult_korean_words">
+   <property name="text">
+    <string>korean_difficult_words</string>
    </property>
   </action>
   <action name="action_set_up_korean_study">

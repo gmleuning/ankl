@@ -219,9 +219,13 @@ class Preferences(QDialog):
     def setup_profile(self) -> None:
         "Setup options stored in the user profile."
         self.setup_network()
+        self.form.start_studying_on_open.setChecked(self.mw.pm.start_studying_on_open())
 
     def update_profile(self) -> None:
         self.update_network()
+        self.mw.pm.set_start_studying_on_open(
+            self.form.start_studying_on_open.isChecked()
+        )
 
     # Profile: network
     ######################################################################

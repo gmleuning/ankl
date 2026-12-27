@@ -678,6 +678,12 @@ create table if not exists profiles
         "True if syncing on startup/shutdown enabled."
         return self.profile.get("autoSync", True)
 
+    def start_studying_on_open(self) -> bool:
+        return self.profile.get("startStudyingOnOpen", False)
+
+    def set_start_studying_on_open(self, enabled: bool) -> None:
+        self.profile["startStudyingOnOpen"] = enabled
+
     def sync_auth(self) -> SyncAuth | None:
         if not (hkey := self.profile.get("syncKey")):
             return None

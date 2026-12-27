@@ -8,6 +8,8 @@ mod hangul;
 mod lexicon;
 pub(crate) mod notetype;
 mod phonology;
+mod polite_form;
 mod pronunciation;
 mod service;
 mod setup;
+mod words;

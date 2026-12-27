@@ -72,7 +72,7 @@ impl Pronunciation {
 }
 
 /// `None` if there is Hangul inside the brackets.
-fn without_gloss(text: &str) -> Option<String> {
+pub(super) fn without_gloss(text: &str) -> Option<String> {
     let mut outside = String::new();
     let mut depth = 0;
     for c in text.chars() {

@@ -11,6 +11,7 @@ import aqt
 import aqt.gui_hooks
 import aqt.main
 from anki.collection import (
+    AddKoreanWordsResponse,
     Collection,
     ImportLogWithChanges,
     OpChanges,
@@ -41,6 +42,7 @@ ResultWithChanges = TypeVar(
         OpChangesWithId,
         OpChangesAfterUndo,
         ImportLogWithChanges,
+        AddKoreanWordsResponse,
         HasChangesProperty,
     ],
 )

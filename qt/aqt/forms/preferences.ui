@@ -393,6 +393,16 @@
               </property>
              </widget>
             </item>
+            <item row="4" column="0" colspan="2">
+             <widget class="QCheckBox" name="start_studying_on_open">
+              <property name="toolTip">
+               <string>preferences_start_studying_on_open_tooltip</string>
+              </property>
+              <property name="text">
+               <string>preferences_start_studying_on_open</string>
+              </property>
+             </widget>
+            </item>
            </layout>
           </item>
          </layout>

@@ -36,7 +36,7 @@ from aqt.errors import show_exception
 from aqt.import_export.exporting import ExportDialog
 from aqt.operations.card import set_card_deck, set_card_flag
 from aqt.operations.collection import redo, undo
-from aqt.operations.korean import fill_korean_pronunciations
+from aqt.operations.korean import fill_korean_forms
 from aqt.operations.note import remove_notes
 from aqt.operations.scheduling import (
     bury_cards,
@@ -355,8 +355,8 @@ class Browser(QMainWindow):
         qconnect(f.actionFindDuplicates.triggered, self.onFindDupes)
         qconnect(f.actionFindReplace.triggered, self.onFindReplace)
         qconnect(
-            f.action_fill_korean_pronunciation.triggered,
-            self.fill_korean_pronunciation_of_selected_notes,
+            f.action_fill_korean_forms.triggered,
+            self.fill_korean_forms_of_selected_notes,
         )
         qconnect(f.actionManage_Note_Types.triggered, self.mw.onNoteTypes)
         qconnect(f.actionDelete.triggered, self.delete_selected_notes)
@@ -1242,8 +1242,8 @@ class Browser(QMainWindow):
     @no_arg_trigger
     @skip_if_selection_is_empty
     @ensure_editor_saved
-    def fill_korean_pronunciation_of_selected_notes(self) -> None:
-        fill_korean_pronunciations(
+    def fill_korean_forms_of_selected_notes(self) -> None:
+        fill_korean_forms(
             parent=self, note_ids=self.selected_notes()
         ).run_in_background()
 

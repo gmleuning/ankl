@@ -460,6 +460,8 @@ require("anki/ui").loaded.then(() => require("anki/NoteEditor").instances[0].too
                 self.currentField = None
                 # run any filters
                 if gui_hooks.editor_did_unfocus_field(False, self.note, ord):
+                    if not self.addMode:
+                        self._save_current_note()
                     # something updated the note; update it after a subsequent focus
                     # event has had time to fire
                     self.mw.progress.timer(

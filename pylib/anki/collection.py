@@ -15,6 +15,7 @@ from anki import (
     github_pb2,
     image_occlusion_pb2,
     import_export_pb2,
+    korean_pb2,
     links_pb2,
     notes_pb2,
     scheduler_pb2,
@@ -40,6 +41,7 @@ OpChangesOnly = collection_pb2.OpChangesOnly
 NestedOpChanges = collection_pb2.NestedOpChanges
 OpChangesWithCount = collection_pb2.OpChangesWithCount
 OpChangesWithId = collection_pb2.OpChangesWithId
+AddKoreanWordsResponse = korean_pb2.AddKoreanWordsResponse
 OpChangesAfterUndo = collection_pb2.OpChangesAfterUndo
 BrowserRow = search_pb2.BrowserRow
 BrowserColumns = search_pb2.BrowserColumns
@@ -436,15 +438,34 @@ class Collection(DeprecatedNamesMixin):
     # Korean
     ##########################################################################
 
-    def set_up_korean_study(self) -> OpChangesWithId:
-        "Returns the id of the Korean deck. Items that already exist are kept."
-        return self._backend.set_up_korean_study()
+    def set_up_korean_study(self, *, add_starter_words: bool) -> OpChangesWithId:
+        """Returns the id of the Korean deck. Items that already exist are kept.
 
-    def fill_korean_pronunciations(
-        self, note_ids: Sequence[NoteId]
-    ) -> OpChangesWithCount:
-        "Skips notes that have a pronunciation, or are not Korean."
-        return self._backend.fill_korean_pronunciations(note_ids)
+        Requires a full sync if there is a Korean notetype of an earlier version."""
+        return self._backend.set_up_korean_study(add_starter_words)
+
+    def add_korean_words(self, text: str) -> AddKoreanWordsResponse:
+        "Each line has a Korean word, followed by its meaning."
+        return self._backend.add_korean_words(text)
+
+    def fill_korean_forms(self, note_ids: Sequence[NoteId]) -> OpChangesWithCount:
+        """Adds the pronunciation and polite form where they are missing.
+
+        Skips notes that are not Korean."""
+        return self._backend.fill_korean_forms(note_ids)
+
+    def update_korean_forms_after_edit(self, note: Note, previous_word: str) -> bool:
+        """Makes the pronunciation and polite form match the word of the note, unless
+        they were written by the user. Does not save the note.
+
+        True if the note was changed."""
+        updated = self._backend.update_korean_forms_after_edit(
+            note=note._to_backend_note(), previous_word=previous_word
+        )
+        if note.fields == updated.fields:
+            return False
+        note.fields = list(updated.fields)
+        return True
 
     # Image Occlusion
     ##########################################################################

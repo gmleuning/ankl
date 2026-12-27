@@ -14,6 +14,7 @@ use crate::config::ConfigKey;
 use crate::error::Result;
 use crate::image_occlusion::notetype::image_occlusion_notetype;
 use crate::invalid_input;
+use crate::korean::notetype::korean_sentence_notetype;
 use crate::korean::notetype::korean_vocabulary_notetype;
 use crate::notetype::Notetype;
 use crate::storage::SqliteStorage;
@@ -97,6 +98,7 @@ pub(crate) fn get_original_stock_notetype(kind: OriginalStockKind, tr: &I18n) ->
         OriginalStockKind::Cloze => cloze(tr),
         OriginalStockKind::ImageOcclusion => image_occlusion_notetype(tr),
         OriginalStockKind::KoreanVocabulary => korean_vocabulary_notetype(tr),
+        OriginalStockKind::KoreanSentence => korean_sentence_notetype(tr),
     })
 }
 

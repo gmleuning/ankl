@@ -160,6 +160,7 @@ message StockNotetype {
     ORIGINAL_STOCK_KIND_IMAGE_OCCLUSION = 6;
     // Not part of upstream Anki. The gap avoids clashes with future kinds.
     ORIGINAL_STOCK_KIND_KOREAN_VOCABULARY = 1000;
+    ORIGINAL_STOCK_KIND_KOREAN_SENTENCE = 1001;
   }
 
   Kind kind = 1;

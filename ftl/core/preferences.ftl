@@ -29,6 +29,8 @@ preferences-tab-synchronisation = Synchronization
 preferences-synchronize-audio-and-images-too = Synchronize audio and images too
 preferences-login-successful-sync-now = Log-in successful. Save preferences and sync now?
 preferences-timebox-time-limit = Timebox time limit
+preferences-start-studying-on-open = Start studying when Anki opens
+preferences-start-studying-on-open-tooltip = Shows the next card of the current deck, unless you have finished a round today.
 preferences-cards-per-round = Cards per round
 preferences-cards-per-round-tooltip = After this number of cards, Anki asks if you want to stop or do another round.
 # Shown in place of the number of cards per round if it is 0.

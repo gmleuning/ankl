@@ -33,12 +33,12 @@ from anki.collection import (
     ExperimentFlag,
     GithubRelease,
     OpChanges,
-    OpChangesWithId,
     UndoStatus,
 )
 from anki.decks import DeckDict, DeckId
 from anki.hooks import runHook
 from anki.notes import NoteId
+from anki.scheduler.v3 import Scheduler as V3Scheduler
 from anki.sound import AVTag, SoundOrVideoTag
 from anki.utils import (
     dev_mode,
@@ -54,15 +54,16 @@ from aqt import gui_hooks
 from aqt.addons import DownloadLogEntry, check_and_prompt_for_updates, show_log_to_user
 from aqt.debug_console import show_debug_console
 from aqt.flags import FlagManager
+from aqt.korean import KoreanMenu
 from aqt.legacy import install_pylib_legacy
 from aqt.mediasync import MediaSyncer
 from aqt.operations import QueryOp
 from aqt.operations.collection import redo, undo
 from aqt.operations.deck import set_current_deck
-from aqt.operations.korean import set_up_korean_study
 from aqt.profiles import ProfileManager as ProfileManagerType
 from aqt.qt import *
 from aqt.qt import sip
+from aqt.studyround import StudyRound
 from aqt.sync import sync_collection, sync_login
 from aqt.taskman import TaskManager
 from aqt.theme import Theme, theme_manager
@@ -71,7 +72,6 @@ from aqt.undo import UndoActionsInfo
 from aqt.utils import (
     HelpPage,
     KeyboardModifiersPressed,
-    ask_user,
     askUser,
     checkInvalidFilename,
     current_window,
@@ -84,7 +84,6 @@ from aqt.utils import (
     restoreState,
     saveGeom,
     saveState,
-    show_info,
     showInfo,
     showWarning,
     tooltip,
@@ -519,6 +518,7 @@ class AnkiQt(QMainWindow):
         self.activateWindow()
         self.raise_()
 
+        opened_file = bool(self.pendingImport)
         # import pending?
         if self.pendingImport:
             if self._isAddon(self.pendingImport):
@@ -537,6 +537,8 @@ class AnkiQt(QMainWindow):
                 self.col._experiments = {}
             else:
                 self.maybe_check_for_addon_updates(self.setup_auto_update)
+                if not opened_file:
+                    self._maybe_start_studying_on_open()
 
             # if self.col.experiment_enabled(ExperimentFlag.TEST_FLAG):
             #     showInfo('You have the "ping" experiment enabled')
@@ -1253,6 +1255,25 @@ title="{}" {}>{}</button>""".format(
             sip.delete(qs)  # type: ignore
         self.stateShortcuts = []
 
+    def _maybe_start_studying_on_open(self) -> None:
+        if (
+            self.pm.start_studying_on_open()
+            # the user may have gone elsewhere during the sync
+            and self.state == "deckBrowser"
+            # one round a day is enough, so don't push for another one
+            and not StudyRound(self.col).finished_today()
+        ):
+            self.start_studying()
+
+    def start_studying(self) -> bool:
+        "Shows the first card of the current deck. False if there are none."
+        sched = self.col.sched
+        if not isinstance(sched, V3Scheduler) or not sched.get_queued_cards().cards:
+            return False
+        self.col.startTimebox()
+        self.moveToState("review")
+        return True
+
     def onStudyKey(self) -> None:
         if self.state == "overview":
             self.col.startTimebox()
@@ -1469,7 +1490,7 @@ title="{}" {}>{}</button>""".format(
         qconnect(m.actionCheckMediaDatabase.triggered, self.on_check_media_db)
         qconnect(m.actionStudyDeck.triggered, self.onStudyDeck)
         qconnect(m.actionCreateFiltered.triggered, self.onCram)
-        qconnect(m.action_set_up_korean_study.triggered, self.on_set_up_korean_study)
+        self.korean_menu = KoreanMenu(self)
         qconnect(m.actionEmptyCards.triggered, self.onEmptyCards)
         qconnect(m.actionNoteTypes.triggered, self.onNoteTypes)
         qconnect(m.action_check_for_updates.triggered, self.on_check_for_updates)
@@ -1758,26 +1779,6 @@ title="{}" {}>{}</button>""".format(
         from aqt.emptycards import show_empty_cards
 
         show_empty_cards(self)
-
-    def on_set_up_korean_study(self) -> None:
-        def on_success(_: OpChangesWithId) -> None:
-            # the next step is to add a first word
-            if self.col.get_config("fsrs"):
-                self.onAddCard()
-            else:
-                show_info(
-                    tr.korean_turn_on_fsrs(), callback=self.onAddCard, parent=self
-                )
-
-        def on_answer(accepted: bool) -> None:
-            if accepted:
-                set_up_korean_study(parent=self).success(on_success).run_in_background()
-
-        ask_user(
-            tr.korean_set_up_confirmation(deck=tr.korean_deck_name()),
-            on_answer,
-            parent=self,
-        )
 
     # System specific code
     ##########################################################################
