@@ -54,6 +54,11 @@ function showAnswer(txt: string, stopTimer = false): void {
     timerStopped = stopTimer;
 }
 
+/** The part of the current round that is done, or 0 to show nothing. */
+function showRoundProgress(percentage: number): void {
+    document.getElementById("round-progress").style.width = `${percentage}%`;
+}
+
 function selectedAnswerButton(): string {
     const node = document.activeElement as HTMLElement;
     if (!node) {

@@ -824,6 +824,7 @@ class Reviewer:
 
     def _bottomHTML(self) -> str:
         return """
+<div id=round-progress></div>
 <center id=outer>
 <table id=innertable width=100%% cellspacing=0 cellpadding=0>
 <tr>
@@ -870,6 +871,7 @@ timerStopped = false;
         else:
             maxTime = 0
         self.bottom.web.eval("showQuestion(%s,%d);" % (json.dumps(middle), maxTime))
+        self.bottom.web.eval(f"showRoundProgress({self._round_percentage()});")
 
     def _showEaseButtons(self) -> None:
         if not self._states_mutated:
@@ -888,7 +890,7 @@ timerStopped = false;
         counts: list[int | str]
         idx, counts_ = self._v3.counts()
         if self._round.size():
-            return self._round.progress(remaining=sum(counts_))
+            return self._round.progress()
         counts = cast(list[Union[int, str]], counts_)
         counts[idx] = f"<u>{counts[idx]}</u>"
 
@@ -897,6 +899,9 @@ timerStopped = false;
 <span class=learn-count>{counts[1]}</span> +
 <span class=review-count>{counts[2]}</span>
 """
+
+    def _round_percentage(self) -> int:
+        return self._round.percentage() if self.mw.col.conf["dueCounts"] else 0
 
     def _defaultEase(self) -> Literal[2, 3]:
         return 3
@@ -988,7 +993,7 @@ timerStopped = false;
             return False
         finish = tr.studying_finish()
         diag = askUserDialog(
-            tr.studying_round_finished(count=self._round.answered()),
+            tr.studying_round_finished(count=self._round.finished_today()),
             [finish, tr.studying_another_round()],
         )
         diag.setIcon(QMessageBox.Icon.Information)
@@ -996,7 +1001,6 @@ timerStopped = false;
         if diag.run() == finish:
             self.mw.moveToState("deckBrowser")
             return True
-        self._round = StudyRound(self.mw.col)
         self.mw.col.startTimebox()
         return False
 

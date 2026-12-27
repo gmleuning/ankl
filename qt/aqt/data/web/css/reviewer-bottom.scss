@@ -63,6 +63,15 @@ button {
     display: inline-block;
 }
 
+#round-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: color(accent-card);
+}
+
 .spacer {
     height: 18px;
 }

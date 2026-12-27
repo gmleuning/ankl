@@ -39,9 +39,21 @@ def answer_next_card(col: Collection) -> None:
 
 def test_round_finishes_after_configured_number_of_answers(col: Collection) -> None:
     study_round = StudyRound(col)
+    assert not study_round.is_finished()
 
     answer_next_card(col)
     assert not study_round.is_finished()
+    answer_next_card(col)
+    assert study_round.is_finished()
+    assert study_round.finished_today() == 1
+
+
+def test_interrupted_round_continues_where_it_was_left(col: Collection) -> None:
+    answer_next_card(col)
+
+    study_round = StudyRound(col)
+
+    assert study_round.progress() == "2 / 2"
     answer_next_card(col)
     assert study_round.is_finished()
 
@@ -57,6 +69,14 @@ def test_round_continues_when_last_answer_is_undone(col: Collection) -> None:
     assert not study_round.is_finished()
 
 
+def test_answers_of_previous_days_are_not_part_of_round(col: Collection) -> None:
+    answer_next_card(col)
+    assert col.db is not None
+    col.db.execute("update revlog set id = id - 86400 * 1000")
+
+    assert StudyRound(col).answered() == 0
+
+
 def test_round_never_finishes_when_turned_off(col: Collection) -> None:
     col.set_config("cardsPerRound", 0)
     study_round = StudyRound(col)
@@ -64,10 +84,15 @@ def test_round_never_finishes_when_turned_off(col: Collection) -> None:
     assert not study_round.is_finished()
 
 
-def test_progress_total_is_limited_to_remaining_cards(col: Collection) -> None:
+def test_progress_total_does_not_change_when_fewer_cards_are_left(
+    col: Collection,
+) -> None:
+    col.set_config("cardsPerRound", 5)
     study_round = StudyRound(col)
-    assert study_round.progress(remaining=3) == "1 / 2"
-    assert study_round.progress(remaining=1) == "1 / 1"
+    assert study_round.progress() == "1 / 5"
+    answer_next_card(col)
+    assert study_round.progress() == "2 / 5"
+    assert study_round.percentage() == 20
 
 
 @pytest.fixture

@@ -57,8 +57,8 @@ studying-card-studied-in-minute =
     }
 studying-round-finished =
     { $count ->
-        [one] Round finished: { $count } card studied.
-       *[other] Round finished: { $count } cards studied.
+        [one] Round finished. That's { $count } round today.
+       *[other] Round finished. That's { $count } rounds today.
     }
 # Button to continue studying after a round of cards.
 studying-another-round = Another Round
