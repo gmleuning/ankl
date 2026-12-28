@@ -54,7 +54,6 @@ from aqt import gui_hooks
 from aqt.addons import DownloadLogEntry, check_and_prompt_for_updates, show_log_to_user
 from aqt.debug_console import show_debug_console
 from aqt.flags import FlagManager
-from aqt.korean import KoreanMenu
 from aqt.legacy import install_pylib_legacy
 from aqt.mediasync import MediaSyncer
 from aqt.operations import QueryOp
@@ -1490,7 +1489,6 @@ title="{}" {}>{}</button>""".format(
         qconnect(m.actionCheckMediaDatabase.triggered, self.on_check_media_db)
         qconnect(m.actionStudyDeck.triggered, self.onStudyDeck)
         qconnect(m.actionCreateFiltered.triggered, self.onCram)
-        self.korean_menu = KoreanMenu(self)
         qconnect(m.actionEmptyCards.triggered, self.onEmptyCards)
         qconnect(m.actionNoteTypes.triggered, self.onNoteTypes)
         qconnect(m.action_check_for_updates.triggered, self.on_check_for_updates)

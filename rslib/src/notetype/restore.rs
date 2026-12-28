@@ -4,7 +4,6 @@
 use anki_proto::notetypes::stock_notetype::Kind;
 use anki_proto::notetypes::stock_notetype::OriginalStockKind;
 
-use crate::korean::notetype::matching_field_index;
 use crate::notetype::stock::get_original_stock_notetype;
 use crate::notetype::stock::StockKind;
 use crate::prelude::*;
@@ -43,12 +42,7 @@ impl Collection {
         }
         nt.templates = stock_nt.templates;
         for (idx, item) in stock_nt.fields.iter_mut().enumerate() {
-            item.ord = if stock_kind == OriginalStockKind::KoreanVocabulary {
-                // its fields are not the same in all versions
-                matching_field_index(&nt, item).map(|idx| idx as u32)
-            } else {
-                Some(idx as u32)
-            };
+            item.ord = Some(idx as u32);
         }
         nt.fields = stock_nt.fields;
         nt.config.css = stock_nt.config.css;

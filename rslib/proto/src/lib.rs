@@ -27,7 +27,6 @@ protobuf!(generic, "generic");
 protobuf!(i18n, "i18n");
 protobuf!(image_occlusion, "image_occlusion");
 protobuf!(import_export, "import_export");
-protobuf!(korean, "korean");
 protobuf!(links, "links");
 protobuf!(media, "media");
 protobuf!(notes, "notes");

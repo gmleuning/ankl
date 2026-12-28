@@ -18,7 +18,6 @@ use crate::define_newtype;
 use crate::error;
 use crate::error::AnkiError;
 use crate::error::OrInvalid;
-use crate::korean::notetype::fill_missing_forms;
 use crate::notetype::CardGenContext;
 use crate::notetype::NoteField;
 use crate::ops::StateChanges;
@@ -383,7 +382,6 @@ impl Collection {
         let ctx = CardGenContext::new(nt.as_ref(), last_deck, self.usn()?);
         let normalize_text = self.get_config_bool(BoolKey::NormalizeNoteText);
         self.canonify_note_tags(note, ctx.usn)?;
-        fill_missing_forms(ctx.notetype, note);
         note.prepare_for_update(ctx.notetype, normalize_text)?;
         note.set_modified(ctx.usn);
         self.add_note_only_undoable(note)?;

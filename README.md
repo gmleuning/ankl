@@ -11,8 +11,6 @@ This repo contains the source code for the computer version of
 
 Anki is a spaced repetition program. Please see the [website](https://apps.ankiweb.net) to learn more.
 
-This fork adds support for [studying Korean](./docs-site/manual/korean.mdx) in small daily rounds.
-
 ## Getting Started
 
 ### Contributing
