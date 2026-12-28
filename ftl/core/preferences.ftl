@@ -32,7 +32,7 @@ preferences-timebox-time-limit = Timebox time limit
 preferences-start-studying-on-open = Start studying when Anki opens
 preferences-start-studying-on-open-tooltip = Shows the next card of the current deck, unless you have finished a round today.
 preferences-cards-per-round = Cards per round
-preferences-cards-per-round-tooltip = After this number of cards, Anki asks if you want to stop or do another round.
+preferences-cards-per-round-tooltip = After this number of cards, Anki returns to the list of decks. You can stop there, or do another round.
 # Shown in place of the number of cards per round if it is 0.
 preferences-no-rounds = No rounds
 preferences-user-interface-size = User interface size

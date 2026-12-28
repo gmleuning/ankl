@@ -50,6 +50,13 @@ deck-config-apply-all-parent-limits-tooltip =
     start from the top-level deck instead, which can be useful if you wish to study individual
     subdecks, while enforcing a total limit on cards for the deck tree.
 deck-config-affects-entire-collection = Affects the entire collection.
+# A choice in the menu of a deck. It limits the daily work in this deck.
+deck-config-small-daily-load = Small Daily Load
+# The name of the options that are used by a deck with a small daily load.
+deck-config-small-daily-load-name = { $name } (small load)
+# Shown as a link below the button to study a deck with many cards.
+deck-config-small-daily-load-offer = Too much? Limit it to 3 new cards and 40 reviews a day
+deck-config-small-daily-load-done = At most 3 new cards and 40 reviews a day now. The rest waits.
 
 ## Daily limit tabs: please try to keep these as short as the English version,
 ## as longer text will not fit on small screens.

@@ -553,12 +553,13 @@ class Reviewer:
         )
 
         def after_answer(changes: OpChanges) -> None:
-            if gui_hooks.reviewer_did_answer_card.count() > 0:
+            is_leech = sched.state_is_leech(answer.new_state)
+            if is_leech or gui_hooks.reviewer_did_answer_card.count() > 0:
                 self.card.load()
             # v3 scheduler doesn't report this
             suspended = self.card is not None and self.card.queue < 0
             self._after_answering(ease)
-            if sched.state_is_leech(answer.new_state):
+            if is_leech:
                 self.onLeech(suspended)
 
         self.state = "transition"
@@ -569,11 +570,10 @@ class Reviewer:
     def _after_answering(self, ease: Literal[1, 2, 3, 4]) -> None:
         gui_hooks.reviewer_did_answer_card(self, self.card, ease)
         self._answeredIds.append(self.card.id)
-        if self._round.is_finished():
-            stop = self._check_round()
-        else:
-            stop = self.check_timebox()
-        if not stop:
+        if self._should_stop_after_round():
+            # another round can be started there
+            self.mw.moveToState("deckBrowser")
+        elif not self.check_timebox():
             self.nextCard()
 
     # Handlers
@@ -976,33 +976,20 @@ timerStopped = false;
     ##########################################################################
 
     def onLeech(self, suspended: bool = False) -> None:
-        # for now
-        s = tr.studying_card_was_a_leech()
         if suspended:
-            s += f" {tr.studying_it_has_been_suspended()}"
-        tooltip(s)
+            tooltip(tr.studying_card_put_on_hold(), period=6000)
+        else:
+            tooltip(tr.studying_card_was_a_leech())
 
     # Rounds
     ##########################################################################
 
-    def _check_round(self) -> bool:
-        "Offers a break after a finished round. True if the user wants to stop."
+    def _should_stop_after_round(self) -> bool:
+        "False if the user is about to be told that there is nothing left anyway."
         assert isinstance(self.mw.col.sched, V3Scheduler)
-        if not self.mw.col.sched.get_queued_cards().cards:
-            # the user is about to be told that there is nothing left
-            return False
-        finish = tr.studying_finish()
-        diag = askUserDialog(
-            tr.studying_round_finished(count=self._round.finished_today()),
-            [finish, tr.studying_another_round()],
+        return self._round.is_finished() and bool(
+            self.mw.col.sched.get_queued_cards().cards
         )
-        diag.setIcon(QMessageBox.Icon.Information)
-        diag.setDefault(0)
-        if diag.run() == finish:
-            self.mw.moveToState("deckBrowser")
-            return True
-        self.mw.col.startTimebox()
-        return False
 
     # Timebox
     ##########################################################################

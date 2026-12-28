@@ -3,6 +3,7 @@
 
 mod schema11;
 mod service;
+mod small_load;
 pub(crate) mod undo;
 mod update;
 

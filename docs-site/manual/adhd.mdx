@@ -1,0 +1,126 @@
+---
+title: "Studying with ADHD"
+---
+
+This page describes what this version of Anki does differently, and why. It works the
+same with all decks, including the ones you download.
+
+## In short
+
+1. Open Anki, and press **Enter**. You get 10 cards.
+2. When they are done, you are back at the list of decks. Stop, or do another round.
+
+**Interrupted?** Press **Continue**. The round goes on where you left it, for the rest of
+the day.
+
+**Missed some days?** Do a round, like on any other day. Don't try to catch up.
+
+## What is different
+
+**One button to start.** Above the list of decks is a button for the deck you studied
+last. If there is nothing left in it, it offers the next deck.
+
+**Rounds.** You see your position in the round, and not how many cards are left in
+total. The end is always at most 10 cards away. You can change this number in the
+[preferences](./preferences), or set it to 0 to get the usual screens of Anki back,
+apart from the larger answer buttons.
+
+**Large numbers are shortened.** The list of decks shows 99+ for 100 or more cards. Point
+at it to see the exact number.
+
+**Small daily load.** With the usual options, a deck adds 20 new cards a day. In a
+simulation, this leads to about 150 reviews a day after three months. If a deck has a lot
+to do, there is a link below the button that limits it. You can also find it in the menu
+next to a deck. It has these effects on the deck and its subdecks:
+
+|                                                              |                                                         |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| New cards a day                                              | at most 3                                               |
+| Reviews a day                                                | at most 40                                              |
+| Desired retention                                            | at most 85%, if you use [FSRS](./deck-options#fsrs)     |
+| Cards of the same note                                       | shown on different days                                 |
+| Cards you keep forgetting                                    | put on hold (after 8 times, unless you changed this)    |
+| [Auto advance](./deck-options#auto-advance), if you start it | reminds you after 20 seconds, unless you had set a time |
+
+The deck gets a copy of its options, so other decks and your learning steps stay the same.
+You can undo it, or change the numbers in the options. After some months, expect three to
+four rounds a day.
+
+**Difficult cards.** With a small daily load, a card that you keep forgetting is
+put on hold, as it would use up your time. **Tools → Difficult Cards** shows all of them.
+More reviews of the same card rarely help, so [change it or delete it](./leeches). To
+bring it back, select it and press **Ctrl+J**.
+
+**Start studying when Anki opens.** If even one button is too many, turn this on in the
+[preferences](./preferences).
+
+## Common advice, checked
+
+Much advice about Anki and ADHD sounds right. Some of it isn't.
+
+| Advice                                    | Verdict                                       |
+| ----------------------------------------- | --------------------------------------------- |
+| Do 10 cards, not "study"                  | Yes. This is what rounds are for.             |
+| Few new cards                             | Yes. This matters more than any other limit.  |
+| Limit reviews to 30 a day                 | Only with 3 new cards or fewer, see below.    |
+| Lower the desired retention to 85%        | Yes. It saves about a fifth of the reviews.   |
+| Bury cards of the same note               | Yes.                                          |
+| Leeches are suspended automatically       | Not by default. With a small daily load, yes. |
+| Do only half of the reviews after a break | No, see below.                                |
+| Easy cards first after a break            | No, see below.                                |
+| Mark slow answers as wrong                | No, see below.                                |
+| Points, levels and streaks                | Not included, see below.                      |
+
+**Limiting reviews.** The limit has to be above the usual number of reviews. If it isn't,
+the backlog keeps growing, or no new cards are shown. These are the averages of the last 90
+days of a simulated year, with the default parameters of FSRS and no limit on reviews:
+
+| New cards a day | Retention | Reviews a day |
+| --------------- | --------- | ------------- |
+| 3               | 85%       | 28            |
+| 3               | 90%       | 36            |
+| 5               | 85%       | 46            |
+| 5               | 90%       | 60            |
+| 20              | 90%       | 236           |
+
+**After a break.** This is a simulation of a deck with 700 learned cards, after 14 days
+without studying. About 400 cards are overdue.
+
+| What you do                       | Days until you have caught up | Cards known after 6 months |
+| --------------------------------- | ----------------------------- | -------------------------- |
+| at most 40 reviews a day          | 12–14                         | 1,099                      |
+| the same, easiest cards first     | 15–18                         | 1,093                      |
+| half of it until you've caught up | 55–65                         | 811                        |
+
+So a small daily load needs no special rule for missed days. New cards wait until the
+reviews are below the limit, which happens on its own.
+
+**Slow answers.** If a timer marks them as wrong, the scheduler believes that you have
+forgotten the card, and shows it more often. Auto advance (Shift+A) can remind you
+instead, and answers nothing for you.
+
+**Streaks.** While they last, they [motivate](https://doi.org/10.1093/jcr/ucac029). Once
+broken, people engage less, above all if they blame themselves. Sooner or later, everyone
+misses a day.
+
+**Points.** A [review of 37 studies](https://doi.org/10.3389/fpsyt.2025.1605744) of games
+for children with ADHD found no element that clearly helped. Those games were meant as
+treatment, so this says little about flashcards. But points reward quick answers, and the
+scheduler depends on honest ones.
+
+## Does this work?
+
+Probably, but no study has tested these settings, and the studies about ADHD are small.
+
+- Testing yourself on words helped students with ADHD as much as others in
+  [Knouse 2015](https://doi.org/10.1177/2167702614565175) (25 students with ADHD) and
+  [Minear 2023](https://doi.org/10.3389/fpsyg.2023.1186566) (36).
+- It was no better than rereading _texts_ in
+  [Dudukovic 2014](https://doi.org/10.1080/09658211.2014.977921) and
+  [Stern 2023](https://doi.org/10.3389/fpsyg.2023.1301726).
+- People with ADHD more often choose a small reward now over a larger one later
+  ([Marx 2018](https://doi.org/10.1177/1087054718772138), a meta-analysis). A round has
+  an end that you can see. That this helps you to come back is a reasonable guess, not a
+  finding.
+
+If something here doesn't suit you, change it.

@@ -83,6 +83,13 @@ impl crate::services::DeckConfigService for Collection {
         self.update_deck_configs(input.into()).map(Into::into)
     }
 
+    fn use_small_daily_load(
+        &mut self,
+        input: anki_proto::decks::DeckId,
+    ) -> Result<anki_proto::collection::OpChanges> {
+        self.use_small_daily_load(input.into()).map(Into::into)
+    }
+
     fn get_ignored_before_count(
         &mut self,
         input: anki_proto::deck_config::GetIgnoredBeforeCountRequest,

@@ -33,6 +33,7 @@ from anki.collection import (
     ExperimentFlag,
     GithubRelease,
     OpChanges,
+    SearchNode,
     UndoStatus,
 )
 from anki.decks import DeckDict, DeckId
@@ -83,6 +84,7 @@ from aqt.utils import (
     restoreState,
     saveGeom,
     saveState,
+    show_info,
     showInfo,
     showWarning,
     tooltip,
@@ -1489,6 +1491,7 @@ title="{}" {}>{}</button>""".format(
         qconnect(m.actionCheckMediaDatabase.triggered, self.on_check_media_db)
         qconnect(m.actionStudyDeck.triggered, self.onStudyDeck)
         qconnect(m.actionCreateFiltered.triggered, self.onCram)
+        qconnect(m.action_difficult_cards.triggered, self.on_difficult_cards)
         qconnect(m.actionEmptyCards.triggered, self.onEmptyCards)
         qconnect(m.actionNoteTypes.triggered, self.onNoteTypes)
         qconnect(m.action_check_for_updates.triggered, self.on_check_for_updates)
@@ -1777,6 +1780,17 @@ title="{}" {}>{}</button>""".format(
         from aqt.emptycards import show_empty_cards
 
         show_empty_cards(self)
+
+    def on_difficult_cards(self) -> None:
+        "Shows the cards that were suspended as they were forgotten too often."
+        search = self.col.build_search_string(
+            SearchNode(tag="leech"),
+            SearchNode(card_state=SearchNode.CARD_STATE_SUSPENDED),
+        )
+        if self.col.find_cards(search):
+            aqt.dialogs.open("Browser", self, search=(search,))
+        else:
+            show_info(tr.studying_no_difficult_cards(), parent=self)
 
     # System specific code
     ##########################################################################

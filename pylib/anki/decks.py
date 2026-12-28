@@ -300,6 +300,10 @@ class DeckManager(DeprecatedNamesMixin):
         op_bytes = self.col._backend.update_deck_configs_raw(input.SerializeToString())
         return OpChanges.FromString(op_bytes)
 
+    def use_small_daily_load(self, deck_id: DeckId) -> OpChanges:
+        "Limits the daily work in a deck and its subdecks. Not for filtered decks."
+        return self.col._backend.use_small_daily_load(deck_id)
+
     def all_config(self) -> list[DeckConfigDict]:
         "A list of all deck config."
         return list(from_json_bytes(self.col._backend.all_deck_config_legacy()))

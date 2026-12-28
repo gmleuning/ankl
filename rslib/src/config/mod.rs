@@ -277,7 +277,7 @@ impl Collection {
     /// 0 if studying is not split into rounds.
     pub(crate) fn get_cards_per_round(&self) -> u32 {
         self.get_config_optional(ConfigKey::CardsPerRound)
-            .unwrap_or_default()
+            .unwrap_or(10)
     }
 
     pub(crate) fn set_cards_per_round(&mut self, cards: u32) -> Result<()> {

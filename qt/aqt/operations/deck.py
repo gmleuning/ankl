@@ -99,5 +99,13 @@ def update_deck_configs(
     return CollectionOp(parent, lambda col: col.decks.update_deck_configs(input))
 
 
+def use_small_daily_load(
+    *, parent: QWidget, deck_id: DeckId
+) -> CollectionOp[OpChanges]:
+    return CollectionOp(
+        parent, lambda col: col.decks.use_small_daily_load(deck_id)
+    ).success(lambda _: tooltip(tr.deck_config_small_daily_load_done(), parent=parent))
+
+
 def update_deck_dict(*, parent: QWidget, deck: DeckDict) -> CollectionOp[OpChanges]:
     return CollectionOp(parent, lambda col: col.decks.update_dict(deck))

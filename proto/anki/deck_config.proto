@@ -22,6 +22,8 @@ service DeckConfigService {
   rpc RemoveDeckConfig(DeckConfigId) returns (generic.Empty);
   rpc GetDeckConfigsForUpdate(decks.DeckId) returns (DeckConfigsForUpdate);
   rpc UpdateDeckConfigs(UpdateDeckConfigsRequest) returns (collection.OpChanges);
+  // Limits the daily work in a deck and its subdecks. Not for filtered decks.
+  rpc UseSmallDailyLoad(decks.DeckId) returns (collection.OpChanges);
   rpc GetIgnoredBeforeCount(GetIgnoredBeforeCountRequest) returns (GetIgnoredBeforeCountResponse);
   rpc GetRetentionWorkload(GetRetentionWorkloadRequest) returns (GetRetentionWorkloadResponse);
 }

@@ -55,13 +55,26 @@ studying-card-studied-in-minute =
         [one] { $minutes } minute.
        *[other] { $minutes } minutes.
     }
-studying-round-finished =
+# Button to start a round of cards.
+studying-study-cards =
     { $count ->
-        [one] Round finished. That's { $count } round today.
-       *[other] Round finished. That's { $count } rounds today.
+        [one] Study { $count } Card
+       *[other] Study { $count } Cards
     }
+# Button to continue a round of cards that was interrupted.
+studying-continue-round = Continue
 # Button to continue studying after a round of cards.
 studying-another-round = Another Round
+studying-round-done = Round done. Stop here, or do another one.
+studying-cards-done-of-round = { $done } of { $total } cards done
+studying-all-done-for-today = All done for today
+# A menu item that shows cards that were suspended as they were forgotten too often.
+studying-difficult-cards = Difficult Cards
+studying-no-difficult-cards =
+    No cards are on hold.
+
+    If you keep forgetting a card, it can be put on hold, so that it doesn't use up your time. You will find it here.
+studying-card-put-on-hold = You keep forgetting this card, so it was put on hold. You can change or delete it: Tools > Difficult Cards
 studying-question-time-elapsed = Question time elapsed
 studying-answer-time-elapsed = Answer time elapsed
 

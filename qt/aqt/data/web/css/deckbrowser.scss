@@ -4,6 +4,7 @@
 @use "../../../../../ts/lib/sass/vars" as *;
 @use "../../../../../ts/lib/sass/card-counts";
 @use "../../../../../ts/lib/sass/elevation" as *;
+@use "../../../../../ts/lib/sass/button-mixins" as button;
 
 table {
     padding: 1rem;
@@ -176,4 +177,55 @@ tr:hover:not(.top-level-drag-row) {
 
 #studiedToday {
     margin: 2em 0;
+}
+
+#start {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+
+    h2 {
+        margin: 0;
+    }
+
+    progress {
+        width: 14rem;
+        height: 6px;
+        appearance: none;
+
+        &::-webkit-progress-bar {
+            border-radius: 3px;
+            background: var(--border-subtle);
+        }
+
+        &::-webkit-progress-value {
+            border-radius: 3px;
+            background: var(--accent-card);
+        }
+    }
+}
+
+#start-button {
+    margin: 0;
+    padding: 0.75rem 2rem;
+    font-size: 1.25rem;
+
+    &.primary {
+        @include button.base($primary: true);
+    }
+}
+
+#start-detail {
+    color: var(--fg-subtle);
+
+    &:empty {
+        display: none;
+    }
+}
+
+#small-load {
+    color: var(--fg-subtle);
 }

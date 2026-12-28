@@ -21,6 +21,8 @@ from aqt.operations.scheduling import (
     unbury_deck,
 )
 from aqt.sound import av_player
+from aqt.startpanel import short_count
+from aqt.studyround import StudyRound
 from aqt.toolbar import BottomBar
 from aqt.utils import askUserDialog, openLink, shortcut, tooltip, tr
 
@@ -240,6 +242,14 @@ class Overview:
             buried_new = buried_learning = buried_review = 0
         buried_label = tr.studying_counts_differ()
 
+        study_round = StudyRound(self.mw.col)
+        if study_round.size():
+            shown: Callable[[int], str] = short_count
+            button_label = study_round.button_label(sum(counts))
+        else:
+            shown = str
+            button_label = tr.studying_study_now()
+
         def number_row(title: str, klass: str, count: int, buried_count: int) -> str:
             buried = f"{buried_count:+}" if buried_count else ""
             return f"""
@@ -247,7 +257,7 @@ class Overview:
     <td>{title}:</td>
     <td>
         <b>
-            <span class={klass}>{count}</span>
+            <span class={klass} title="{count}">{shown(count)}</span>
             <span class=bury-count title="{buried_label}">{buried}</span>
         </b>
     </td>
@@ -263,7 +273,7 @@ class Overview:
 {number_row(tr.studying_to_review(), "review-count", counts[2], buried_review)}
 </table>
 </td><td align=center>
-{but("study", tr.studying_study_now(), id="study", extra=" autofocus")}</td></tr></table>"""
+{but("study", button_label, id="study", extra=" autofocus")}</td></tr></table>"""
 
     _body = """
 <center>

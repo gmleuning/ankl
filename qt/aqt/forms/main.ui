@@ -85,6 +85,7 @@
     </property>
     <addaction name="actionStudyDeck"/>
     <addaction name="actionCreateFiltered"/>
+    <addaction name="action_difficult_cards"/>
     <addaction name="separator"/>
     <addaction name="actionFullDatabaseCheck"/>
     <addaction name="actionCheckMediaDatabase"/>
@@ -210,6 +211,11 @@
    </property>
    <property name="shortcut">
     <string notr="true">/</string>
+   </property>
+  </action>
+  <action name="action_difficult_cards">
+   <property name="text">
+    <string>studying_difficult_cards</string>
    </property>
   </action>
   <action name="actionEmptyCards">

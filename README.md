@@ -11,6 +11,8 @@ This repo contains the source code for the computer version of
 
 Anki is a spaced repetition program. Please see the [website](https://apps.ankiweb.net) to learn more.
 
+This fork is made for [studying with ADHD](./docs-site/manual/adhd.mdx): one button to start, short rounds, and a small daily load for any deck.
+
 ## Getting Started
 
 ### Contributing

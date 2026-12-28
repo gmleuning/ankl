@@ -22,9 +22,12 @@ from aqt.operations.deck import (
     reparent_decks,
     set_current_deck,
     set_deck_collapsed,
+    use_small_daily_load,
 )
 from aqt.qt import *
 from aqt.sound import av_player
+from aqt.startpanel import StartPanel, short_count
+from aqt.studyround import StudyRound
 from aqt.toolbar import BottomBar
 from aqt.utils import getOnlyText, openLink, shortcut, showInfo, tr
 
@@ -41,7 +44,9 @@ class RenderData:
     tree: DeckTreeNode
     current_deck_id: DeckId
     studied_today: str
+    "Empty before the first card."
     sched_upgrade_required: bool
+    start_panel: StartPanel | None
 
 
 @dataclass
@@ -110,6 +115,10 @@ class DeckBrowser:
             arg = ""
         if cmd == "open":
             self.set_current_deck(DeckId(int(arg)))
+        elif cmd == "study":
+            self._study(DeckId(int(arg)))
+        elif cmd == "smallload":
+            self._use_small_daily_load(DeckId(int(arg)))
         elif cmd == "opts":
             self._showOptions(arg)
         elif cmd == "shared":
@@ -141,6 +150,19 @@ class DeckBrowser:
             lambda _: self.mw.onOverview()
         ).run_in_background(initiator=self)
 
+    def _study(self, deck_id: DeckId) -> None:
+        def on_success(_: OpChanges) -> None:
+            if not self.mw.start_studying():
+                # explains why there are no cards
+                self.mw.onOverview()
+
+        set_current_deck(parent=self.mw, deck_id=deck_id).success(
+            on_success
+        ).run_in_background(initiator=self)
+
+    def _use_small_daily_load(self, deck_id: DeckId) -> None:
+        use_small_daily_load(parent=self.mw, deck_id=deck_id).run_in_background()
+
     # HTML generation
     ##########################################################################
 
@@ -159,11 +181,15 @@ class DeckBrowser:
         if not reuse:
 
             def get_data(col: Collection) -> RenderData:
+                tree = col.sched.deck_due_tree()
                 return RenderData(
-                    tree=col.sched.deck_due_tree(),
+                    tree=tree,
                     current_deck_id=col.decks.get_current_id(),
-                    studied_today=col.studied_today(),
+                    studied_today=(
+                        col.studied_today() if StudyRound(col).answered_today() else ""
+                    ),
                     sched_upgrade_required=not col.v3_scheduler(),
+                    start_panel=StartPanel.for_collection(col, tree),
                 )
 
             def success(output: RenderData) -> None:
@@ -187,6 +213,7 @@ class DeckBrowser:
         gui_hooks.deck_browser_will_render_content(self, content)
         self.web.stdHtml(
             self._v1_upgrade_message(data.sched_upgrade_required)
+            + (data.start_panel.html() if data.start_panel else "")
             + self._body % content.__dict__,
             css=["css/deckbrowser.css"],
             js=[
@@ -279,7 +306,8 @@ class DeckBrowser:
         def nonzeroColour(cnt: int, klass: str) -> str:
             if not cnt:
                 klass = "zero-count"
-            return f'<span class="{klass}">{cnt}</span>'
+            text = short_count(cnt) if self._render_data.start_panel else str(cnt)
+            return f'<span class="{klass}" title="{cnt}">{text}</span>'
 
         review = nonzeroColour(node.review_count, "review-count")
         learn = nonzeroColour(node.learn_count, "learn-count")
@@ -314,6 +342,13 @@ class DeckBrowser:
         a = m.addAction(tr.actions_options())
         assert a is not None
         qconnect(a.triggered, lambda b, did=did: self._options(DeckId(int(did))))
+        if not self.mw.col.decks.is_filtered(DeckId(int(did))):
+            a = m.addAction(tr.deck_config_small_daily_load())
+            assert a is not None
+            qconnect(
+                a.triggered,
+                lambda b, did=did: self._use_small_daily_load(DeckId(int(did))),
+            )
         a = m.addAction(tr.actions_export())
         assert a is not None
         qconnect(a.triggered, lambda b, did=did: self._export(DeckId(int(did))))
