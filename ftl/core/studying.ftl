@@ -74,6 +74,14 @@ studying-no-difficult-cards =
     No cards are on hold.
 
     If you keep forgetting a card, it can be put on hold, so that it doesn't use up your time. You will find it here.
+# Shown once, after existing cards were suspended.
+studying-difficult-cards-put-on-hold =
+    { $count ->
+        [one] { $count } card that you keep forgetting was put on hold, so that it doesn't use up your time.
+       *[other] { $count } cards that you keep forgetting were put on hold, so that they don't use up your time.
+    }
+
+    You can change or delete them: Tools > Difficult Cards
 studying-card-put-on-hold = You keep forgetting this card, so it was put on hold. You can change or delete it: Tools > Difficult Cards
 studying-question-time-elapsed = Question time elapsed
 studying-answer-time-elapsed = Answer time elapsed

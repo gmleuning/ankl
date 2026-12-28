@@ -538,6 +538,7 @@ class AnkiQt(QMainWindow):
                 self.col._experiments = {}
             else:
                 self.maybe_check_for_addon_updates(self.setup_auto_update)
+                self._suspend_leeches_by_default()
                 if not opened_file:
                     self._maybe_start_studying_on_open()
 
@@ -1255,6 +1256,12 @@ title="{}" {}>{}</button>""".format(
         for qs in self.stateShortcuts:
             sip.delete(qs)  # type: ignore
         self.stateShortcuts = []
+
+    def _suspend_leeches_by_default(self) -> None:
+        "Only has an effect when a collection is opened for the first time."
+        if count := self.col.sched.suspend_leeches_by_default():
+            self.reset()
+            show_info(tr.studying_difficult_cards_put_on_hold(count=count), parent=self)
 
     def _maybe_start_studying_on_open(self) -> None:
         if (

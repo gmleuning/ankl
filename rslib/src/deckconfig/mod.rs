@@ -1,9 +1,10 @@
 // Copyright: Anki Software, LLC and contributors
 // License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 
+mod daily_limit;
+mod leeches;
 mod schema11;
 mod service;
-mod small_load;
 pub(crate) mod undo;
 mod update;
 
@@ -60,7 +61,7 @@ const DEFAULT_DECK_CONFIG_INNER: DeckConfigInner = DeckConfigInner {
     review_order: ReviewCardOrder::Day as i32,
     new_mix: ReviewMix::MixWithReviews as i32,
     interday_learning_mix: ReviewMix::MixWithReviews as i32,
-    leech_action: LeechAction::TagOnly as i32,
+    leech_action: LeechAction::Suspend as i32,
     leech_threshold: 8,
     disable_autoplay: false,
     cap_answer_time_to_secs: 60,

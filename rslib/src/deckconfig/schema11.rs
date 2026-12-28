@@ -216,8 +216,8 @@ pub struct RevConfSchema11 {
 #[repr(u8)]
 #[derive(Default)]
 pub enum LeechAction {
-    Suspend = 0,
     #[default]
+    Suspend = 0,
     TagOnly = 1,
 }
 

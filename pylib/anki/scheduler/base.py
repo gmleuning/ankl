@@ -150,6 +150,11 @@ class SchedulerBase(DeprecatedNamesMixin):
     ) -> OpChanges:
         return self.col._backend.unbury_deck(deck_id=deck_id, mode=mode)
 
+    def suspend_leeches_by_default(self) -> int:
+        """Changes all deck options to suspend leeches, and suspends existing ones.
+        Only has an effect once per collection. Returns the number of cards."""
+        return self.col._backend.suspend_leeches_by_default()
+
     def suspend_cards(self, ids: Sequence[CardId]) -> OpChangesWithCount:
         return self.col._backend.bury_or_suspend_cards(
             card_ids=ids, note_ids=[], mode=BuryOrSuspend.SUSPEND

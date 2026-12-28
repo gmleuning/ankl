@@ -8,6 +8,7 @@ import pytest
 
 import anki.lang
 from anki.collection import Collection
+from anki.decks import DailyLimit
 from anki.scheduler.v3 import CardAnswer
 from aqt.startpanel import StartPanel, short_count
 
@@ -115,18 +116,19 @@ def test_is_hidden_without_cards_or_rounds(col: Collection) -> None:
     assert start_panel(col) is None
 
 
-def test_small_load_is_offered_until_it_is_used(col: Collection) -> None:
+def test_daily_limit_is_offered_until_one_is_chosen(col: Collection) -> None:
     add_cards(col, "Spanish", 30)
     select(col, "Spanish")
     before = start_panel(col)
     assert before is not None
-    assert before.offers_small_load
+    assert before.offers_daily_limit
 
-    col.decks.use_small_daily_load(col.decks.id("Spanish"))
+    limit = DailyLimit(new_per_day=8, reviews_per_day=100)
+    col.decks.set_daily_limit([col.decks.id("Spanish")], limit)
 
     after = start_panel(col)
     assert after is not None
-    assert not after.offers_small_load
+    assert not after.offers_daily_limit
 
 
 def test_deck_name_is_escaped(col: Collection) -> None:

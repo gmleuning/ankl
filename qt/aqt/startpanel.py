@@ -32,7 +32,7 @@ class StartPanel:
     round_size: int
     is_between_rounds: bool
     "True if a round has been finished today, and no other one started."
-    offers_small_load: bool
+    offers_daily_limit: bool
 
     @classmethod
     def for_collection(cls, col: Collection, tree: DeckTreeNode) -> StartPanel | None:
@@ -50,14 +50,7 @@ class StartPanel:
             cards_done=study_round.answered(),
             round_size=study_round.size(),
             is_between_rounds=study_round.is_finished(),
-            offers_small_load=bool(
-                deck
-                and not deck.filtered
-                and (
-                    deck.new_count > MAX_COMFORTABLE_NEW
-                    or cards_left(deck) > MAX_COMFORTABLE_CARDS
-                )
-            ),
+            offers_daily_limit=bool(deck and _may_need_daily_limit(col, deck)),
         )
 
     def html(self) -> str:
@@ -77,11 +70,11 @@ class StartPanel:
             progress = (
                 f"<progress value={self.cards_done} max={self.round_size}></progress>"
             )
-        small_load = ""
-        if self.offers_small_load:
-            small_load = f"""
-<a id=small-load href=# onclick="return pycmd('smallload:{self.deck_id}')">\
-{tr.deck_config_small_daily_load_offer()}</a>"""
+        daily_limit = ""
+        if self.offers_daily_limit:
+            daily_limit = f"""
+<a id=daily-limit href=# onclick="return pycmd('dailylimit:{self.deck_id}')">\
+{tr.deck_config_daily_limit_offer()}</a>"""
         # after a round, stopping is as good a choice as going on
         class_ = "" if self.is_between_rounds else "primary"
         return f"""
@@ -91,7 +84,7 @@ class StartPanel:
 <div id=start-detail>{detail}</div>
 <button id=start-button class="{class_}" autofocus \
 onclick="return pycmd('study:{self.deck_id}')">{self.button_label}</button>
-{small_load}
+{daily_limit}
 </div>"""
 
 
@@ -110,6 +103,18 @@ def short_count(count: int) -> str:
     """The exact size of a large backlog doesn't help with studying the next cards,
     but may keep the user from starting."""
     return str(count) if count < 100 else "99+"
+
+
+def _may_need_daily_limit(col: Collection, node: DeckTreeNode) -> bool:
+    if node.filtered:
+        return False
+    deck = col.decks.get(DeckId(node.deck_id))
+    # don't question a limit that the user has chosen
+    if not deck or deck.get("reviewLimit") is not None:
+        return False
+    return (
+        node.new_count > MAX_COMFORTABLE_NEW or cards_left(node) > MAX_COMFORTABLE_CARDS
+    )
 
 
 def _descendants(node: DeckTreeNode) -> Iterator[DeckTreeNode]:

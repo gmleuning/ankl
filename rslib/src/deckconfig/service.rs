@@ -11,6 +11,7 @@ use crate::deckconfig::DeckConfSchema11;
 use crate::deckconfig::DeckConfig;
 use crate::deckconfig::DeckConfigId;
 use crate::deckconfig::UpdateDeckConfigsRequest;
+use crate::decks::DeckId;
 use crate::error::Result;
 use crate::scheduler::fsrs::params::ignore_revlogs_before_date_to_ms;
 use crate::scheduler::fsrs::simulator::is_included_card;
@@ -83,11 +84,17 @@ impl crate::services::DeckConfigService for Collection {
         self.update_deck_configs(input.into()).map(Into::into)
     }
 
-    fn use_small_daily_load(
+    fn set_daily_limit(
         &mut self,
-        input: anki_proto::decks::DeckId,
+        input: anki_proto::deck_config::SetDailyLimitRequest,
     ) -> Result<anki_proto::collection::OpChanges> {
-        self.use_small_daily_load(input.into()).map(Into::into)
+        let deck_ids: Vec<_> = input.deck_ids.into_iter().map(DeckId).collect();
+        self.set_daily_limit(&deck_ids, input.limit).map(Into::into)
+    }
+
+    fn suspend_leeches_by_default(&mut self) -> Result<generic::UInt32> {
+        self.suspend_leeches_by_default()
+            .map(|count| (count as u32).into())
     }
 
     fn get_ignored_before_count(

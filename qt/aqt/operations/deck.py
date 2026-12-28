@@ -7,7 +7,13 @@ import html
 from collections.abc import Sequence
 
 from anki.collection import OpChanges, OpChangesWithCount, OpChangesWithId
-from anki.decks import DeckCollapseScope, DeckDict, DeckId, UpdateDeckConfigs
+from anki.decks import (
+    DailyLimit,
+    DeckCollapseScope,
+    DeckDict,
+    DeckId,
+    UpdateDeckConfigs,
+)
 from aqt.operations import CollectionOp
 from aqt.qt import QWidget
 from aqt.utils import getOnlyText, tooltip, tr
@@ -99,12 +105,17 @@ def update_deck_configs(
     return CollectionOp(parent, lambda col: col.decks.update_deck_configs(input))
 
 
-def use_small_daily_load(
-    *, parent: QWidget, deck_id: DeckId
+def set_daily_limit(
+    *, parent: QWidget, deck_ids: Sequence[DeckId], limit: DailyLimit | None
 ) -> CollectionOp[OpChanges]:
+    message = (
+        tr.deck_config_daily_limit_set()
+        if limit
+        else tr.deck_config_daily_limit_removed()
+    )
     return CollectionOp(
-        parent, lambda col: col.decks.use_small_daily_load(deck_id)
-    ).success(lambda _: tooltip(tr.deck_config_small_daily_load_done(), parent=parent))
+        parent, lambda col: col.decks.set_daily_limit(deck_ids, limit)
+    ).success(lambda _: tooltip(message, parent=parent))
 
 
 def update_deck_dict(*, parent: QWidget, deck: DeckDict) -> CollectionOp[OpChanges]:

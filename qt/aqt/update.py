@@ -62,11 +62,16 @@ def check_for_update() -> None:
     ).without_collection().run_in_background()
 
 
-def prompt_to_update(mw: aqt.AnkiQt, ver: str) -> None:
-    msg = (
+def _update_message(ver: str) -> str:
+    return (
         tr.qt_misc_anki_updatedanki_has_been_released(val=ver)
+        + f"{tr.qt_misc_update_is_official_version()}<br><br>"
         + tr.qt_misc_would_you_like_to_download_it()
     )
+
+
+def prompt_to_update(mw: aqt.AnkiQt, ver: str) -> None:
+    msg = _update_message(ver)
 
     msgbox = QMessageBox(mw)
     msgbox.setStandardButtons(
@@ -77,7 +82,7 @@ def prompt_to_update(mw: aqt.AnkiQt, ver: str) -> None:
 
     button = QPushButton(tr.qt_misc_ignore_this_update())
     msgbox.addButton(button, QMessageBox.ButtonRole.RejectRole)
-    msgbox.setDefaultButton(QMessageBox.StandardButton.Yes)
+    msgbox.setDefaultButton(QMessageBox.StandardButton.No)
     ret = msgbox.exec()
 
     if msgbox.clickedButton() == button:
@@ -88,10 +93,7 @@ def prompt_to_update(mw: aqt.AnkiQt, ver: str) -> None:
 
 
 def prompt_and_install_github_update(mw: aqt.AnkiQt, release: GithubRelease) -> None:
-    msg = (
-        tr.qt_misc_anki_updatedanki_has_been_released(val=release.tag_name)
-        + tr.qt_misc_would_you_like_to_download_it()
-    )
+    msg = _update_message(release.tag_name)
 
     msgbox = QMessageBox(mw)
     msgbox.setStandardButtons(
@@ -100,7 +102,7 @@ def prompt_and_install_github_update(mw: aqt.AnkiQt, release: GithubRelease) -> 
     msgbox.setIcon(QMessageBox.Icon.Information)
     msgbox.setText(msg)
 
-    msgbox.setDefaultButton(QMessageBox.StandardButton.Yes)
+    msgbox.setDefaultButton(QMessageBox.StandardButton.No)
     ret = msgbox.exec()
 
     if ret == QMessageBox.StandardButton.Yes:

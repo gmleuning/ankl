@@ -28,28 +28,43 @@ apart from the larger answer buttons.
 **Large numbers are shortened.** The list of decks shows 99+ for 100 or more cards. Point
 at it to see the exact number.
 
-**Small daily load.** With the usual options, a deck adds 20 new cards a day. In a
+**Daily limit.** With the usual options, a deck adds 20 new cards a day. In a
 simulation, this leads to about 150 reviews a day after three months. If a deck has a lot
-to do, there is a link below the button that limits it. You can also find it in the menu
-next to a deck. It has these effects on the deck and its subdecks:
+to do, there is a link below the button to limit it. You can also choose **Daily Limit** in
+the menu next to a deck. The rest of a backlog waits for the next days.
 
-|                                                              |                                                         |
+| Limit                 | New cards | In a simulated year, most days had up to | Time a day |
+| --------------------- | --------- | ---------------------------------------- | ---------- |
+| 20 reviews            | 1         | 12 reviews                               | 3 minutes  |
+| 40 reviews, suggested | 3         | 33 reviews                               | 10 minutes |
+| 60 reviews            | 5         | 50 reviews                               | 16 minutes |
+| 100 reviews           | 8         | 76 reviews                               | 23 minutes |
+
+The difference between the limit and the usual number of reviews is what clears a backlog.
+You may need more or less time than in the simulation, and more while there is a backlog.
+
+Each deck has its own limit. If you tick **Use for all decks**, Anki shows how much this is
+in total. Subdecks count towards the limit of the deck above them.
+
+A daily limit also changes these options:
+
+| Option                                                       | Effect                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------- |
-| New cards a day                                              | at most 3                                               |
-| Reviews a day                                                | at most 40                                              |
 | Desired retention                                            | at most 85%, if you use [FSRS](./deck-options#fsrs)     |
 | Cards of the same note                                       | shown on different days                                 |
-| Cards you keep forgetting                                    | put on hold (after 8 times, unless you changed this)    |
 | [Auto advance](./deck-options#auto-advance), if you start it | reminds you after 20 seconds, unless you had set a time |
 
 The deck gets a copy of its options, so other decks and your learning steps stay the same.
-You can undo it, or change the numbers in the options. After some months, expect three to
-four rounds a day.
+You can undo it, or choose **No limit** to get the former options back. For other numbers,
+use **This deck** in the [daily limits](./deck-options#daily-limits) of the deck options.
 
-**Difficult cards.** With a small daily load, a card that you keep forgetting is
-put on hold, as it would use up your time. **Tools → Difficult Cards** shows all of them.
-More reviews of the same card rarely help, so [change it or delete it](./leeches). To
-bring it back, select it and press **Ctrl+J**.
+**Difficult cards.** A card that you have forgotten 8 times is put on hold, as it would use
+up your time. This is on for all decks. When you open your collection with this version for
+the first time, cards that you already keep forgetting are put on hold too, except for
+those that you now remember for three weeks or longer. **Tools → Difficult Cards** shows
+all of them. More reviews of the same card rarely help, so
+[change it or delete it](./leeches). To bring it back, select it and press **Ctrl+J**. You
+can turn this off in the [deck options](./deck-options#leeches), under **Leech action**.
 
 **Start studying when Anki opens.** If even one button is too many, turn this on in the
 [preferences](./preferences).
@@ -62,10 +77,10 @@ Much advice about Anki and ADHD sounds right. Some of it isn't.
 | ----------------------------------------- | -------------------------------------------------- |
 | Do 10 cards, not "study"                  | Yes. This is what rounds are for.                  |
 | Few new cards                             | Yes. This matters more than any other limit.       |
-| Limit reviews to 30 a day                 | Only with 3 new cards or fewer, see below.         |
+| Limit reviews to 30 a day                 | Only with fewer than 3 new cards, see below.       |
 | Lower the desired retention to 85%        | Yes. It saves about a fifth of the reviews.        |
 | Bury cards of the same note               | Yes.                                               |
-| Leeches are suspended automatically       | Not by default. With a small daily load, yes.      |
+| Leeches are suspended automatically       | Not in the official Anki. In this version, yes.    |
 | Do only half of the reviews after a break | Not needed, and harmful if it goes on, see below.  |
 | Easy cards first after a break            | Little difference, but slightly slower, see below. |
 | Mark slow answers as wrong                | No, see below.                                     |
@@ -92,8 +107,8 @@ without studying. About 400 cards are overdue.
 | the same, easiest cards first     | 15–18                         | 1,093                      |
 | half of it until you've caught up | 55–65                         | 811                        |
 
-A single easier day probably does no harm, but this was not simulated. With a small daily
-load, you need no special rule for missed days. New cards wait until the
+A single easier day probably does no harm, but this was not simulated. With a daily
+limit, you need no special rule for missed days. New cards wait until the
 reviews are below the limit, which happens on its own.
 
 **Slow answers.** If a timer marks them as wrong, the scheduler believes that you have

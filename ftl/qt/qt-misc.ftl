@@ -56,6 +56,8 @@ qt-misc-this-file-exists-are-you-sure = This file exists. Are you sure you want 
 qt-misc-unable-to-access-anki-media-folder = Unable to access Anki media folder. The permissions on your system's temporary folder may be incorrect.
 qt-misc-unexpected-response-code = Unexpected response code: { $val }
 qt-misc-would-you-like-to-download-it = Would you like to download it now?
+# Shown when a new version of the official app is available.
+qt-misc-update-is-official-version = This is the official version. It would replace the version you are using, and doesn't include rounds, daily limits and the other additions.
 qt-misc-downloading-update = Downloading update: { $count }MB/{ $total }MB
 qt-misc-your-collection-file-appears-to-be = Your collection file appears to be corrupt. This can happen when the file is copied or moved while Anki is open, or when the collection is stored on a network or cloud drive. If problems persist after restarting your computer, please open an automatic backup from the profile screen.
 qt-misc-your-computers-storage-may-be-full = Your computer's storage may be full. Please delete some unneeded files, then try again.

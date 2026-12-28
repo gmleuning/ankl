@@ -13,6 +13,7 @@ import aqt.operations
 from anki.collection import Collection, OpChanges
 from anki.decks import DeckCollapseScope, DeckId, DeckTreeNode
 from aqt import AnkiQt, gui_hooks
+from aqt.dailylimit import DailyLimitDialog
 from aqt.deckoptions import display_options_for_deck_id
 from aqt.operations import QueryOp
 from aqt.operations.deck import (
@@ -22,7 +23,6 @@ from aqt.operations.deck import (
     reparent_decks,
     set_current_deck,
     set_deck_collapsed,
-    use_small_daily_load,
 )
 from aqt.qt import *
 from aqt.sound import av_player
@@ -117,8 +117,8 @@ class DeckBrowser:
             self.set_current_deck(DeckId(int(arg)))
         elif cmd == "study":
             self._study(DeckId(int(arg)))
-        elif cmd == "smallload":
-            self._use_small_daily_load(DeckId(int(arg)))
+        elif cmd == "dailylimit":
+            self._show_daily_limit(DeckId(int(arg)))
         elif cmd == "opts":
             self._showOptions(arg)
         elif cmd == "shared":
@@ -160,8 +160,8 @@ class DeckBrowser:
             on_success
         ).run_in_background(initiator=self)
 
-    def _use_small_daily_load(self, deck_id: DeckId) -> None:
-        use_small_daily_load(parent=self.mw, deck_id=deck_id).run_in_background()
+    def _show_daily_limit(self, deck_id: DeckId) -> None:
+        DailyLimitDialog(self.mw, deck_id).open()
 
     # HTML generation
     ##########################################################################
@@ -343,11 +343,11 @@ class DeckBrowser:
         assert a is not None
         qconnect(a.triggered, lambda b, did=did: self._options(DeckId(int(did))))
         if not self.mw.col.decks.is_filtered(DeckId(int(did))):
-            a = m.addAction(tr.deck_config_small_daily_load())
+            a = m.addAction(tr.deck_config_daily_limit())
             assert a is not None
             qconnect(
                 a.triggered,
-                lambda b, did=did: self._use_small_daily_load(DeckId(int(did))),
+                lambda b, did=did: self._show_daily_limit(DeckId(int(did))),
             )
         a = m.addAction(tr.actions_export())
         assert a is not None

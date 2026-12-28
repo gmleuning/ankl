@@ -22,6 +22,7 @@ pub enum BoolKey {
     HideAudioPlayButtons,
     IgnoreAccentsInSearch,
     InterruptAudioWhenAnswering,
+    LeechesSuspendedByDefault,
     NewCardsIgnoreReviewLimit,
     PasteImagesAsPng,
     PasteStripsFormatting,

@@ -26,6 +26,7 @@ FilteredDeckConfig = decks_pb2.Deck.Filtered
 DeckCollapseScope = decks_pb2.SetDeckCollapsedRequest.Scope
 DeckConfigsForUpdate = deck_config_pb2.DeckConfigsForUpdate
 UpdateDeckConfigs = deck_config_pb2.UpdateDeckConfigsRequest
+DailyLimit = deck_config_pb2.DailyLimit
 UpdateDeckConfigsMode = deck_config_pb2.UpdateDeckConfigsMode
 Deck = decks_pb2.Deck
 
@@ -300,9 +301,12 @@ class DeckManager(DeprecatedNamesMixin):
         op_bytes = self.col._backend.update_deck_configs_raw(input.SerializeToString())
         return OpChanges.FromString(op_bytes)
 
-    def use_small_daily_load(self, deck_id: DeckId) -> OpChanges:
-        "Limits the daily work in a deck and its subdecks. Not for filtered decks."
-        return self.col._backend.use_small_daily_load(deck_id)
+    def set_daily_limit(
+        self, deck_ids: Sequence[DeckId], limit: DailyLimit | None
+    ) -> OpChanges:
+        """Limits the cards a day in decks and their subdecks, or removes the limits.
+        Not for filtered decks."""
+        return self.col._backend.set_daily_limit(deck_ids=deck_ids, limit=limit)
 
     def all_config(self) -> list[DeckConfigDict]:
         "A list of all deck config."

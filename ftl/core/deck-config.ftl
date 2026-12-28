@@ -50,13 +50,27 @@ deck-config-apply-all-parent-limits-tooltip =
     start from the top-level deck instead, which can be useful if you wish to study individual
     subdecks, while enforcing a total limit on cards for the deck tree.
 deck-config-affects-entire-collection = Affects the entire collection.
-# A choice in the menu of a deck. It limits the daily work in this deck.
-deck-config-small-daily-load = Small Daily Load
-# The name of the options that are used by a deck with a small daily load.
-deck-config-small-daily-load-name = { $name } (small load)
+# A choice in the menu of a deck, and the title of the window that it opens.
+deck-config-daily-limit = Daily Limit
+deck-config-daily-limit-explanation = The most you get in a day. The rest of a backlog waits.
+# For example, "40 reviews, 3 new cards"
+deck-config-daily-limit-choice =
+    { $reviews ->
+        [one] { $reviews } review
+       *[other] { $reviews } reviews
+    }, { $cards ->
+        [one] { $cards } new card
+       *[other] { $cards } new cards
+    }
+deck-config-daily-limit-none = No limit, only the deck options
+deck-config-daily-limit-all-decks = Use for all decks
+deck-config-daily-limit-total = Each of your { $decks } decks has its own limit. Together, this is up to { $reviews } reviews a day.
+# The name of the options that are used by a deck with a daily limit.
+deck-config-daily-limit-preset-name = { $name } (small load)
 # Shown as a link below the button to study a deck with many cards.
-deck-config-small-daily-load-offer = Too much? Limit it to 3 new cards and 40 reviews a day
-deck-config-small-daily-load-done = At most 3 new cards and 40 reviews a day now. The rest waits.
+deck-config-daily-limit-offer = Too much? Set a daily limit
+deck-config-daily-limit-set = Daily limit set. The rest waits.
+deck-config-daily-limit-removed = Daily limit removed.
 
 ## Daily limit tabs: please try to keep these as short as the English version,
 ## as longer text will not fit on small screens.
